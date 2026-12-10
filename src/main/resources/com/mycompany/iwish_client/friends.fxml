@@ -98,7 +98,7 @@
                            <children>
                               <Label styleClass="card-foot" text="3 ITEMS · 1 BOUGHT" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Hyperlink styleClass="card-link" text="VIEW LIST" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
                            </children>
                         </HBox>
                      </children>
@@ -133,7 +133,7 @@
                            <children>
                               <Label styleClass="card-foot" text="2 ITEMS · 0 BOUGHT" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Hyperlink styleClass="card-link" text="VIEW LIST" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
                            </children>
                         </HBox>
                      </children>
@@ -168,7 +168,7 @@
                            <children>
                               <Label styleClass="card-foot" text="4 ITEMS · 1 BOUGHT" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Hyperlink styleClass="card-link" text="VIEW LIST" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
                            </children>
                         </HBox>
                      </children>
@@ -203,7 +203,7 @@
                            <children>
                               <Label styleClass="card-foot" text="2 ITEMS · 0 BOUGHT" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Hyperlink styleClass="card-link" text="VIEW LIST" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
                            </children>
                         </HBox>
                      </children>
@@ -238,7 +238,7 @@
                            <children>
                               <Label styleClass="card-foot" text="5 ITEMS · 2 BOUGHT" />
                               <Region HBox.hgrow="ALWAYS" />
-                              <Hyperlink styleClass="card-link" text="VIEW LIST" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
                            </children>
                         </HBox>
                      </children>

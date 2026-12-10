@@ -1,4 +1,3 @@
-
 package com.mycompany.iwish_client;
 
 import javafx.fxml.FXML;

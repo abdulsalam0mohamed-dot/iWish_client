@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+
+<HBox prefHeight="800.0" prefWidth="1280.0" styleClass="root-bg" stylesheets="@friendWishlist.css" fx:controller="com.mycompany.iwish_client.FriendWishlistController" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+
+        <!-- Shared sidebar (same on every screen) -->
+        <fx:include source="sidebar.fxml" />
+
+        <!-- Main area: friend's wish list, with the confirm dialog on top -->
+        <StackPane HBox.hgrow="ALWAYS">
+            <children>
+
+        <VBox fx:id="content" spacing="20.0">
+            <padding>
+                <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+            </padding>
+            <children>
+
+                <!-- Header: avatar + title on the left, Message / more menu on the right -->
+                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                    <children>
+                        <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0" styleClass="friend-avatar">
+                            <children>
+                                <Label styleClass="friend-avatar-text" text="SA" />
+                            </children>
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <children>
+                                <Label styleClass="page-title" text="Sara's Wish List" />
+                                <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                    <children>
+                                        <Label styleClass="subtitle" text="4 items - updated 2 December - birthday in 5 days" />
+                                        <Label styleClass="party-icon" text="🎉" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="messageButton" styleClass="btn-outline" text="Message" />
+                        <MenuButton fx:id="moreMenu" popupSide="BOTTOM" styleClass="more-btn" text="···">
+                            <items>
+                                <MenuItem fx:id="removeFriendItem" text="Remove friend" />
+                            </items>
+                        </MenuButton>
+                    </children>
+                </HBox>
+
+                <!-- Two columns: wish list receipt (left) + contribute card (right) -->
+                <HBox alignment="TOP_LEFT" fillHeight="false" spacing="40.0">
+                    <children>
+
+                        <!-- LEFT: receipt -->
+                        <VBox maxWidth="460.0" minWidth="460.0" prefWidth="460.0" spacing="0.0" styleClass="receipt-wrap">
+                            <children>
+                                <VBox maxWidth="460.0" minWidth="460.0" prefWidth="460.0" styleClass="receipt-card">
+                                    <children>
+                                        <HBox alignment="CENTER" spacing="6.0" styleClass="receipt-header">
+                                            <children>
+                                                <Label styleClass="receipt-title" text="Sara's Wish List" />
+                                                <Label styleClass="receipt-heart" text="&lt;3" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="section-tag" text="ITEMS" />
+
+                                <VBox spacing="3.0" styleClass="sara-item">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="item-name" text="KINDLE PAPERWHITE" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="percent" text="68%" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="item-meta" text="E£4,100 OF E£6,200 - 5 FRIENDS" />
+                                        <StackPane alignment="CENTER_LEFT">
+                                            <children>
+                                                <ProgressBar prefHeight="10.0" prefWidth="412.0" progress="0.68" />
+                                                <Circle radius="7.0" styleClass="knob" translateX="273.16" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="3.0" styleClass="sara-item">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="item-name" text="COFFEE MACHINE" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="percent" text="100%" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="item-meta" text="E£7,500 OF E£7,500 - FULLY FUNDED" />
+                                        <StackPane alignment="CENTER_LEFT">
+                                            <children>
+                                                <ProgressBar prefHeight="10.0" prefWidth="412.0" progress="1.0" />
+                                                <Circle radius="7.0" styleClass="knob" translateX="405.0" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="3.0" styleClass="sara-item">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="item-name" text="AIR FRYER" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="percent" text="33%" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="item-meta" text="E£1,200 OF E£3,600 - 3 FRIENDS" />
+                                        <StackPane alignment="CENTER_LEFT">
+                                            <children>
+                                                <ProgressBar prefHeight="10.0" prefWidth="412.0" progress="0.33" />
+                                                <Circle radius="7.0" styleClass="knob" translateX="128.96" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="3.0" styleClass="sara-item">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label styleClass="item-name" text="CAMERA LENS" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label styleClass="percent" text="24%" />
+                                            </children>
+                                        </HBox>
+                                        <Label styleClass="item-meta" text="E£3,000 OF E£12,500 - 2 FRIENDS" />
+                                        <StackPane alignment="CENTER_LEFT">
+                                            <children>
+                                                <ProgressBar prefHeight="10.0" prefWidth="412.0" progress="0.24" />
+                                                <Circle radius="7.0" styleClass="knob" translateX="91.88" />
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+
+                                        <VBox alignment="CENTER" spacing="6.0">
+                                            <padding>
+                                                <Insets top="12.0" />
+                                            </padding>
+                                            <children>
+                                                <HBox alignment="CENTER" spacing="3.0">
+                                                    <children>
+                                                <Rectangle height="36.0" styleClass="bar" width="8.5" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="11.33" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="9.91" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="12.75" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="8.5" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="11.33" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="7.08" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="11.33" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="8.5" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="12.75" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="8.5" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="11.33" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="9.91" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="4.25" />
+                                                <Rectangle height="36.0" styleClass="bar" width="11.33" />
+                                                <Rectangle height="36.0" styleClass="bar" width="5.67" />
+                                                <Rectangle height="36.0" styleClass="bar" width="8.5" />
+                                                    </children>
+                                                </HBox>
+                                                <Label styleClass="caption" text="HAPPY BIRTHDAY SARA - 12 DEC" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                                <Polygon points="0,0,5.75,10,11.5,0,17.25,10,23.0,0,28.75,10,34.5,0,40.25,10,46.0,0,51.75,10,57.5,0,63.25,10,69.0,0,74.75,10,80.5,0,86.25,10,92.0,0,97.75,10,103.5,0,109.25,10,115.0,0,120.75,10,126.5,0,132.25,10,138.0,0,143.75,10,149.5,0,155.25,10,161.0,0,166.75,10,172.5,0,178.25,10,184.0,0,189.75,10,195.5,0,201.25,10,207.0,0,212.75,10,218.5,0,224.25,10,230.0,0,235.75,10,241.5,0,247.25,10,253.0,0,258.75,10,264.5,0,270.25,10,276.0,0,281.75,10,287.5,0,293.25,10,299.0,0,304.75,10,310.5,0,316.25,10,322.0,0,327.75,10,333.5,0,339.25,10,345.0,0,350.75,10,356.5,0,362.25,10,368.0,0,373.75,10,379.5,0,385.25,10,391.0,0,396.75,10,402.5,0,408.25,10,414.0,0,419.75,10,425.5,0,431.25,10,437.0,0,442.75,10,448.5,0,454.25,10,460.0,0" styleClass="zigzag" />
+                            </children>
+                        </VBox>
+
+                        <!-- RIGHT: green contribute card -->
+                        <VBox maxWidth="460.0" minWidth="460.0" prefWidth="460.0" spacing="14.0" styleClass="contribute-card">
+                            <children>
+                                <Label styleClass="contribute-title" text="Contribute" />
+
+                                <VBox spacing="3.0" styleClass="selected-item">
+                                    <children>
+                                        <Label styleClass="selected-name" text="Kindle Paperwhite" />
+                                        <Label styleClass="selected-sub" text="Sara's wish list - 5 contributors" />
+                                    </children>
+                                </VBox>
+
+                                <HBox spacing="8.0">
+                                    <children>
+                                <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-cream" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="tile-value" text="E£6,200" />
+                                        <Label styleClass="tile-caption" text="Price" />
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-cream" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="tile-value" text="E£4,100" />
+                                        <Label styleClass="tile-caption" text="Collected" />
+                                    </children>
+                                </VBox>
+                                <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-gold" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="tile-value" text="E£2,100" />
+                                        <Label styleClass="tile-caption" text="Still needed" />
+                                    </children>
+                                </VBox>
+                                    </children>
+                                </HBox>
+
+                                <Label styleClass="contribute-label" text="How much do you want to add?" />
+
+                                <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="amount-box">
+                                    <children>
+                                        <Label styleClass="currency" text="E£" />
+                                        <TextField fx:id="amountField" styleClass="amount-field" text="500" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                    <children>
+                                        <Button fx:id="chip100" styleClass="chip-amount" text="100" />
+                                        <Button fx:id="chip250" styleClass="chip-amount" text="250" />
+                                        <Button fx:id="chip500" styleClass="chip-amount-selected" text="500" />
+                                        <Button fx:id="chip1000" styleClass="chip-amount" text="1,000" />
+                                    </children>
+                                </HBox>
+
+                                <Label styleClass="contribute-note" text="Minimum contribution is E£100." />
+
+                                <Button fx:id="contributeButton" maxWidth="Infinity" styleClass="contribute-btn" text="Contribute E£500" />
+
+                                <HBox alignment="TOP_LEFT" spacing="6.0">
+                                    <children>
+                                        <Label minWidth="-Infinity" styleClass="contribute-note" text="🔒" />
+                                        <Label styleClass="contribute-note" text="Sara cannot see who contributed or the gift chat. After you chip in you join the secret group." wrapText="true" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+
+        <!-- Confirm contribution (dark overlay + card) -->
+        <fx:include fx:id="confirmOverlay" source="confirmContribution.fxml" />
+
+        <!-- "You are in!" card (shown after the contribution is confirmed) -->
+        <fx:include fx:id="successOverlay" source="contributionSuccess.fxml" />
+
+            </children>
+        </StackPane>
+    </children>
+</HBox>

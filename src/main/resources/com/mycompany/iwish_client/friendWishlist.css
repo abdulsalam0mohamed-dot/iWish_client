@@ -1,0 +1,319 @@
+.root-bg {
+    -fx-background-color: linear-gradient(to bottom right, #8E1B16, #6A0F0D);
+}
+
+.friend-avatar {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0.2, 0, 2);
+}
+.friend-avatar-text {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-fill: #201B0B;
+}
+.page-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 30px;
+    -fx-text-fill: #F6EBD0;
+}
+.subtitle {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #E8CEB8;
+}
+.party-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #E9B949;
+}
+.btn-outline {
+    -fx-background-color: rgba(92, 14, 12, 0.4);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(232, 206, 184, 0.6);
+    -fx-border-radius: 20;
+    -fx-padding: 7 22 7 22;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.btn-outline:hover {
+    -fx-background-color: #5C0E0C;
+}
+
+/* "..." menu button (round) */
+.more-btn {
+    -fx-background-color: rgba(92, 14, 12, 0.4);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(232, 206, 184, 0.6);
+    -fx-border-radius: 20;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-max-width: 36;
+    -fx-max-height: 36;
+    -fx-padding: 0;
+    -fx-alignment: CENTER;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.more-btn:hover {
+    -fx-background-color: #5C0E0C;
+}
+.more-btn > .arrow-button {
+    -fx-padding: 0;
+    -fx-min-width: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+}
+.more-btn > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* The dropdown (Remove friend) */
+.context-menu {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 10;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 10;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0.2, 0, 4);
+}
+.context-menu .menu-item .label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #9E2A22;
+}
+.context-menu .menu-item:focused {
+    -fx-background-color: #FBF0D5;
+}
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: #9E2A22;
+}
+
+/* ---------- Receipt (left) ---------- */
+.receipt-wrap {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 24, 0.2, 0, 8);
+}
+.receipt-card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14 14 0 0;
+    -fx-padding: 20 24 16 24;
+    -fx-spacing: 4;
+}
+.zigzag {
+    -fx-fill: #F6EBD0;
+    -fx-stroke: transparent;
+    -fx-stroke-width: 0;
+}
+.receipt-header {
+    -fx-padding: 0 0 10 0;
+    -fx-border-color: rgba(32, 27, 11, 0.4);
+    -fx-border-width: 0 0 1 0;
+}
+.receipt-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #201B0B;
+}
+.receipt-heart {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #9E2A22;
+}
+.section-tag {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+    -fx-padding: 6 0 0 0;
+}
+.sara-item {
+    -fx-padding: 10 0 10 0;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: segments(6, 4);
+}
+.item-name {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #201B0B;
+}
+.percent {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 10px;
+    -fx-text-fill: #655E49;
+}
+.item-meta {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.bar {
+    -fx-fill: #201B0B;
+    -fx-stroke: transparent;
+    -fx-stroke-width: 0;
+}
+.caption {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+
+/* progress bar + gold knob */
+.progress-bar > .track {
+    -fx-background-color: #D0C6AC;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+.progress-bar > .bar {
+    -fx-background-color: #3F5F2E;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-padding: 5;
+}
+.knob {
+    -fx-fill: #E9B949;
+    -fx-stroke: rgba(38, 26, 0, 0.2);
+    -fx-stroke-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 3, 0.2, 0, 1);
+}
+
+/* ---------- Contribute card (right) ---------- */
+.contribute-card {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 18;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 18;
+    -fx-padding: 22 24 22 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 24, 0.2, 0, 8);
+}
+.contribute-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #F6EBD0;
+}
+.selected-item {
+    -fx-background-color: rgba(47, 78, 31, 0.8);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(94, 128, 75, 0.6);
+    -fx-border-radius: 14;
+    -fx-padding: 10 16 10 16;
+}
+.selected-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #F6EBD0;
+}
+.selected-sub {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #F6EBD0;
+}
+.tile-cream {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14;
+    -fx-padding: 8 8 8 8;
+}
+.tile-gold {
+    -fx-background-color: #E9B949;
+    -fx-background-radius: 14;
+    -fx-padding: 8 8 8 8;
+}
+.tile-value {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #201B0B;
+}
+.tile-caption {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.tile-gold .tile-value,
+.tile-gold .tile-caption {
+    -fx-text-fill: #261A00;
+}
+.contribute-label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #F6EBD0;
+}
+.amount-box {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 14;
+    -fx-border-color: #E9B949;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-padding: 8 16 8 16;
+}
+.currency {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-text-fill: #655E49;
+}
+.amount-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #201B0B;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.chip-amount {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 20;
+    -fx-padding: 3 14 3 14;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.chip-amount:hover {
+    -fx-background-color: #2F4E1F;
+}
+.chip-amount-selected {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 20;
+    -fx-padding: 3 14 3 14;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-cursor: hand;
+}
+.contribute-note {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #F6EBD0;
+}
+.contribute-btn {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 24;
+    -fx-padding: 11 20 11 20;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0.2, 0, 3);
+    -fx-cursor: hand;
+}
+.contribute-btn:hover {
+    -fx-background-color: #FBF0D5;
+}

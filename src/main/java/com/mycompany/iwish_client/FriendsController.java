@@ -1,5 +1,6 @@
 package com.mycompany.iwish_client;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -137,6 +138,10 @@ public class FriendsController {
         }
 
         return row;
+    }
+    @FXML
+    private void goToFriendWishList() throws IOException {
+        App.setRoot("friendWishlist");
     }
 
 }
