@@ -10,7 +10,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 
-<VBox layoutX="0.0" layoutY="0.0" prefHeight="707.0" prefWidth="219.0" spacing="4.0" styleClass="sidebar" stylesheets="@sidebar.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.SidebarController">
+<VBox layoutX="0.0" layoutY="0.0" prefHeight="800.0" prefWidth="219.0" spacing="4.0" styleClass="sidebar" stylesheets="@sidebar.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.SidebarController">
     <padding>
         <Insets bottom="15.0" left="15.0" right="5.0" top="25.0" />
     </padding>
