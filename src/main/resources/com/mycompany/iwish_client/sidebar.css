@@ -1,0 +1,94 @@
+
+/* ===== i-Wish : Sidebar ===== */
+
+.sidebar {
+    -fx-background-color: #5A0E0B;
+}
+
+/* ---------- Logo ---------- */
+.logo-text {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-text-fill: #FFE9B8;
+}
+.logo-ring {
+    -fx-fill: transparent;
+    -fx-stroke: #FFE9B8;
+    -fx-stroke-width: 1.6;
+}
+
+/* ---------- Sections & navigation ---------- */
+.side-section {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: rgba(255, 233, 184, 0.55);
+}
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+.nav-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+.nav-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F3D9C8;
+}
+.nav-active {
+    -fx-background-color: #46692F;
+}
+.nav-active .nav-text {
+    -fx-text-fill: white;
+}
+.badge {
+    -fx-background-color: #E8B94A;
+    -fx-background-radius: 20;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: center;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5A0E0B;
+}
+.dot-yellow {
+    -fx-fill: #E8B94A;
+    -fx-stroke: transparent;
+}
+
+/* ---------- User card ---------- */
+.user-card {
+    -fx-background-color: #4A0B09;
+    -fx-background-radius: 12;
+    -fx-padding: 9 10 9 10;
+}
+.avatar-circle {
+    -fx-fill: #FFE9B8;
+    -fx-stroke: transparent;
+}
+.avatar-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5A0E0B;
+}
+.user-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE9B8;
+}
+.user-mail {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 8px;
+    -fx-text-fill: rgba(255, 233, 184, 0.65);
+}
+.ig-box    { -fx-fill: #E8B94A; -fx-stroke: transparent; }
+.ig-lid    { -fx-fill: #D4A23A; -fx-stroke: transparent; }
+.ig-ribbon { -fx-fill: #5A0E0B; -fx-stroke: transparent; }
+.ig-bow    { -fx-fill: transparent; -fx-stroke: #E8B94A; -fx-stroke-width: 2; }

@@ -1,0 +1,219 @@
+.root-pane {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #8E1B16, #6A0F0D);
+}
+.card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 18, 0.2, 0, 6);
+}
+.card-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+}
+
+.field-label {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+}
+
+.field {
+    -fx-background-color: #FBF0D5;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: #201B0B;
+}
+
+.primary-btn {
+    -fx-background-color: #3F5F2D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 10 16 10 16;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #324C23;
+}
+
+.hint {
+    -fx-font-size: 16px;
+    -fx-text-fill: #5A5340;
+}
+
+.signin-link {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-underline: true;
+    -fx-padding: 0 0 0 4;
+    -fx-border-color: transparent;
+}
+
+.root-pane {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #8E1B16, #6A0F0D);
+}
+
+.card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 18, 0.2, 0, 6);
+}
+
+.card-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+}
+
+.field-label {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+}
+
+.field {
+    -fx-background-color: #FBF0D5;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: #201B0B;
+}
+
+.primary-btn {
+    -fx-background-color: #3F5F2D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 10 16 10 16;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #324C23;
+}
+
+.hint {
+    -fx-font-size: 16px;
+    -fx-text-fill: #5A5340;
+}
+
+.signin-link {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-underline: true;
+    -fx-padding: 0 0 0 4;
+    -fx-border-color: transparent;
+}
+
+
+.toggle-wrap {
+    -fx-background-color: #FBF0D5;
+    -fx-border-color: #D0C6AC;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-padding: 3;
+    -fx-alignment: CENTER;
+}
+
+.toggle-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #201B0B;
+    -fx-background-radius: 16;
+    -fx-cursor: hand;
+    -fx-font-size: 18px;
+}
+
+.toggle-active {
+    -fx-background-color: #3F5F2D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+
+.date-picker.field > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.date-picker.field > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+
+.check-box:selected .box {
+    -fx-background-color: #3F5F2D;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.slot-bar {
+    -fx-background-color: #3F5F2D;
+    -fx-background-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.2, 0, 3);
+}
+
+.slot-hole {
+    -fx-background-color: #1B1A12;
+    -fx-background-radius: 21;
+}
+
+.zigzag {
+    -fx-background-color: #F6EBD0;
+    -fx-shape: "M0,0 L10,9 L20,0 L30,9 L40,0 L50,9 L60,0 L70,9 L80,0 L90,9 L100,0 L110,9 L120,0 L130,9 L140,0 L150,9 L160,0 L170,9 L180,0 L190,9 L200,0 L210,9 L220,0 L230,9 L240,0 L250,9 L260,0 L270,9 L280,0 Z";
+}
+
+.barcode {
+    -fx-stroke: #1E1E1E;
+    -fx-stroke-width: 26;
+    -fx-stroke-line-cap: butt;
+    -fx-stroke-dash-array: 2 2 4 2 2 4 2 2 6 2 2 4 4 2 2 2 6 2 2 4 2 2 4 2 6 2 2 2 4 4 2 2 2 4 2 2 6 2 4 2 2 2 4 2 6 2 2 4;
+}
+
+.fineprint {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 15px;
+    -fx-text-fill: #5A5340;
+}
+
+.hero-script {
+    -fx-font-family: "Georgia";
+    -fx-font-style: italic;
+    -fx-font-size: 36px;
+    -fx-text-fill: #F6EBD0;
+}
+
+.hero-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 58px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+}
+
+.hero-text {
+    -fx-font-size: 18px;
+    -fx-text-fill: #F1DFC0;
+}
+
+.chip {
+    -fx-background-color: #5A0F0C;
+    -fx-text-fill: #F6EBD0;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 6 16 6 16;
+}
