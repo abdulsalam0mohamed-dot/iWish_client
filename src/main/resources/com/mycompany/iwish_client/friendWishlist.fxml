@@ -21,8 +21,11 @@
         <!-- Shared sidebar (same on every screen) -->
         <fx:include source="sidebar.fxml" />
 
-        <!-- Main content -->
-        <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+        <!-- Main area: friend's wish list, with the confirm dialog on top -->
+        <StackPane HBox.hgrow="ALWAYS">
+            <children>
+
+        <VBox fx:id="content" spacing="20.0">
             <padding>
                 <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
             </padding>
@@ -275,5 +278,14 @@
 
             </children>
         </VBox>
+
+        <!-- Confirm contribution (dark overlay + card) -->
+        <fx:include fx:id="confirmOverlay" source="confirmContribution.fxml" />
+
+        <!-- "You are in!" card (shown after the contribution is confirmed) -->
+        <fx:include fx:id="successOverlay" source="contributionSuccess.fxml" />
+
+            </children>
+        </StackPane>
     </children>
 </HBox>
