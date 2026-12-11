@@ -1,0 +1,252 @@
+/* ============================================================
+   newGiftGroup.css  -  "New gift group" pop-up (over Chats)
+   ============================================================ */
+
+.ng-scrim {
+    -fx-background-color: rgba(92, 14, 12, 0.65);
+}
+.confetti {
+    -fx-fill: rgba(233, 185, 73, 0.85);
+}
+.ng-wrap {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 30, 0.2, 0, 10);
+}
+.ng-card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14 14 0 0;
+    -fx-padding: 22 26 20 26;
+}
+.ng-zigzag {
+    -fx-fill: #F6EBD0;
+}
+.ng-header {
+    -fx-padding: 0 0 10 0;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: segments(6, 4);
+}
+.ng-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #201B0B;
+}
+.ng-heart {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #9E2A22;
+}
+.ng-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+    -fx-padding: 0;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+    -fx-cursor: hand;
+}
+.ng-close:hover {
+    -fx-background-color: #FBF0D5;
+}
+.ng-step {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #655E49;
+}
+.ng-count {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3F5F2E;
+}
+
+/* inputs */
+.ng-input {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 10;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 10;
+    -fx-padding: 7 12 7 12;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+    -fx-prompt-text-fill: #655E49;
+    -fx-focus-color: #3F5F2E;
+    -fx-faint-focus-color: transparent;
+}
+.ng-search {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-padding: 5 12 5 30;
+    -fx-font-size: 11px;
+}
+.search-icon {
+    -fx-font-size: 11px;
+    -fx-text-fill: #655E49;
+}
+.ng-combo {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 10;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 10;
+    -fx-padding: 2 4 2 4;
+}
+.ng-combo .list-cell {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-background-color: transparent;
+}
+.ng-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+.ng-combo .arrow {
+    -fx-background-color: #655E49;
+}
+.ng-combo .list-view {
+    -fx-background-color: #FBF0D5;
+}
+.ng-combo .list-view .list-cell:hover,
+.ng-combo .list-view .list-cell:selected {
+    -fx-background-color: #F6EBD0;
+}
+
+/* selected friend chips */
+.ng-chip {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 20;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 20;
+    -fx-padding: 3 10 3 12;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.ng-chip:hover {
+    -fx-background-color: #2F4E1F;
+}
+
+/* friend list */
+.ng-list-scroll,
+.ng-list-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.ng-list-scroll {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+.ng-list {
+    -fx-background-color: rgba(251, 240, 213, 0.7);
+    -fx-background-radius: 10;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 10;
+    -fx-border-style: segments(6, 4);
+}
+.ng-row {
+    -fx-padding: 5 12 5 12;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: segments(6, 4);
+}
+.ng-row:hover {
+    -fx-background-color: #F6EBD0;
+}
+.ng-row-owner {
+    -fx-background-color: #F6EBD0;
+}
+.ng-avatar {
+    -fx-background-radius: 20;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-max-width: 28;
+    -fx-max-height: 28;
+}
+.ng-avatar-green { -fx-background-color: #3F5F2E; }
+.ng-avatar-beige { -fx-background-color: #D0C6AC; }
+.ng-avatar-text-light {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: #F6EBD0;
+}
+.ng-avatar-text-dark {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: #201B0B;
+}
+.ng-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+}
+.ng-name-muted {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #655E49;
+}
+.ng-owner-tag {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.ng-check .box {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 3;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 3;
+}
+.ng-check:selected .box {
+    -fx-background-color: #3F5F2E;
+    -fx-border-color: #3F5F2E;
+}
+.ng-check:selected .mark {
+    -fx-background-color: #F6EBD0;
+}
+
+/* footer */
+.ng-note {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.ng-cancel {
+    -fx-background-color: transparent;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16 8 16;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #655E49;
+    -fx-cursor: hand;
+}
+.ng-cancel:hover {
+    -fx-text-fill: #201B0B;
+}
+.ng-create {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 22;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 22;
+    -fx-padding: 9 20 9 20;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0.2, 0, 3);
+    -fx-cursor: hand;
+}
+.ng-create:hover {
+    -fx-background-color: #2F4E1F;
+}

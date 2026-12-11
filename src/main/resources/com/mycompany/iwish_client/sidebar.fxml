@@ -95,7 +95,7 @@
                 <VBox spacing="1.0">
                     <children>
                         <Label styleClass="user-name" text="Kenzy Khaled" />
-                        <Label styleClass="user-mail" text="kenzy.khmled@gmail.com" />
+                        <Label styleClass="user-mail" text="kenzykhaled@gmail.com" />
                     </children>
                 </VBox>
             </children>
