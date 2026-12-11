@@ -1,0 +1,84 @@
+.cs-scrim {
+    -fx-background-color: rgba(92, 14, 12, 0.65);
+}
+
+.cs-wrap {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 28, 0.2, 0, 10);
+}
+.cs-card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14 14 0 0;
+    -fx-padding: 30 24 24 24;
+}
+.cs-zigzag {
+    -fx-fill: #F6EBD0;
+    -fx-stroke: transparent;
+    -fx-stroke-width: 0;
+}
+
+.cs-check {
+    -fx-background-color: #E9B949;
+    -fx-background-radius: 40;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0.2, 0, 3);
+}
+.cs-check-mark {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #261A00;
+}
+.cs-badge {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+}
+.cs-badge-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #9E2A22;
+}
+
+.cs-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 28px;
+    -fx-text-fill: #201B0B;
+}
+.cs-message {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #655E49;
+    -fx-padding: 0 20 0 20;
+}
+
+.cs-btn-primary {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 24;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 24;
+    -fx-padding: 10 20 10 20;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0.2, 0, 3);
+    -fx-cursor: hand;
+}
+.cs-btn-primary:hover {
+    -fx-background-color: #2F4E1F;
+}
+.cs-btn-secondary {
+    -fx-background-color: transparent;
+    -fx-background-radius: 24;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 24;
+    -fx-padding: 10 20 10 20;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-cursor: hand;
+}
+.cs-btn-secondary:hover {
+    -fx-background-color: #FBF0D5;
+}

@@ -1,0 +1,165 @@
+
+
+.sub-head {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #F3D9C8;
+}
+
+
+.req-card {
+    -fx-background-color: #F7EAD2;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 18 20 8 20;
+}
+.req-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 21px;
+    -fx-text-fill: #1B1B1B;
+}
+.count-badge {
+    -fx-background-color: #E8B94A;
+    -fx-background-radius: 20;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: center;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5A0E0B;
+}
+.count-badge-gray {
+    -fx-background-color: #D8C6A3;
+    -fx-background-radius: 20;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: center;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B5B45;
+}
+.tag-mono {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 8px;
+    -fx-text-fill: #8A7A60;
+}
+
+.row-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B1B1B;
+}
+.row-sub {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 9px;
+    -fx-text-fill: #6B5B45;
+}
+.avatar-dark {
+    -fx-fill: #6B0F0C;
+    -fx-stroke: transparent;
+}
+.initials {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE9B8;
+}
+.row-sep .line {
+    -fx-border-color: #E3D3B1;
+    -fx-border-width: 1 0 0 0;
+}
+
+.btn-accept {
+    -fx-background-color: #46692F;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+.btn-accept:hover   { -fx-background-color: #55803A; }
+.btn-accept:pressed { -fx-background-color: #3A5A27; }
+
+.btn-decline {
+    -fx-background-color: #FFF8E8;
+    -fx-background-radius: 20;
+    -fx-border-color: #D3C29A;
+    -fx-border-radius: 20;
+    -fx-text-fill: #2B2B2B;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-cursor: hand;
+}
+.btn-decline:hover { -fx-background-color: white; }
+
+.status-pill {
+    -fx-background-color: #DDD0B3;
+    -fx-background-radius: 20;
+    -fx-padding: 4 10 4 10;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-weight: bold;
+    -fx-font-size: 8px;
+    -fx-text-fill: #6B5B45;
+}
+.cancel-link {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #6B5B45;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+
+.guide-card {
+    -fx-background-color: #3F5E2A;
+    -fx-background-radius: 14;
+    -fx-padding: 22 20 20 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0, 0, 4);
+}
+.guide-label {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 8px;
+    -fx-text-fill: rgba(255, 233, 184, 0.7);
+}
+.guide-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 22px;
+    -fx-text-fill: #FFE9B8;
+}
+.step-circle {
+    -fx-fill: #E8B94A;
+    -fx-stroke: transparent;
+}
+.step-num {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3F5E2A;
+}
+.step-title {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE9B8;
+}
+.step-desc {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #E3E9D2;
+}
+.guide-divider .line {
+    -fx-border-color: rgba(255, 233, 184, 0.3);
+    -fx-border-width: 1 0 0 0;
+}
+.guide-foot {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #F3E6CC;
+}

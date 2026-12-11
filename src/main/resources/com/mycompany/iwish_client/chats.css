@@ -1,0 +1,399 @@
+/* ============================================================
+   chats.css  -  used by chats.fxml and secretGiftChat.fxml
+   Colors follow the team palette (see friendWishlist.css)
+   ============================================================ */
+
+.root-bg {
+    -fx-background-color: linear-gradient(to bottom right, #8E1B16, #6A0F0D);
+}
+
+/* Big cream "stationery" card that holds the list + the thread */
+.chat-card {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 28, 0.2, 0, 10);
+}
+
+/* ---------- Left column: conversations ---------- */
+.conv-column {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 14 0 0 14;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 1 0 0;
+}
+.conv-header {
+    -fx-padding: 0 0 10 0;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: segments(6, 4);
+}
+.conv-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+    -fx-text-fill: #201B0B;
+}
+.icon-btn-green {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 20;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 20;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.icon-btn-green:hover {
+    -fx-background-color: #2F4E1F;
+}
+.pill-btn-green {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 20;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 20;
+    -fx-padding: 6 14 6 14;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.pill-btn-green:hover {
+    -fx-background-color: #2F4E1F;
+}
+.search-field {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+    -fx-padding: 7 14 7 30;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+    -fx-prompt-text-fill: #655E49;
+    -fx-focus-color: #3F5F2E;
+    -fx-faint-focus-color: transparent;
+}
+.search-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #655E49;
+}
+
+/* one row in the conversation list */
+.conv-row {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-padding: 9 10 9 10;
+    -fx-cursor: hand;
+}
+.conv-row:hover {
+    -fx-background-color: rgba(251, 240, 213, 0.8);
+}
+.conv-row-selected {
+    -fx-background-color: #FBF0D5;
+    -fx-border-color: rgba(63, 95, 46, 0.45);
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.10), 6, 0.1, 0, 2);
+}
+.conv-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+}
+.conv-preview {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #655E49;
+}
+.conv-time {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.unread-badge {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 20;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: center;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F6EBD0;
+}
+
+/* avatars (circle with initials) */
+.avatar {
+    -fx-background-radius: 30;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+}
+.avatar-green  { -fx-background-color: #3F5F2E; }
+.avatar-beige  { -fx-background-color: rgba(208, 198, 172, 0.65); }
+.avatar-gold   { -fx-background-color: #E9B949; -fx-background-radius: 10; }
+.avatar-text-light {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #F6EBD0;
+}
+.avatar-text-dark {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #201B0B;
+}
+.lock-icon {
+    -fx-font-size: 15px;
+    -fx-text-fill: #261A00;
+}
+
+/* ---------- Right column: thread ---------- */
+.thread {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 0 14 14 0;
+}
+.thread-header {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 0 14 0 0;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 24 14 24;
+}
+.thread-name {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-fill: #201B0B;
+}
+.status-dot {
+    -fx-fill: #3F5F2E;
+}
+.thread-sub {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #655E49;
+}
+.btn-light {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+    -fx-padding: 6 16 6 16;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-cursor: hand;
+}
+.btn-light:hover {
+    -fx-background-color: #F6EBD0;
+}
+.btn-round-light {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+    -fx-cursor: hand;
+}
+
+/* scroll area for messages */
+.messages-scroll,
+.messages-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.messages-scroll {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+/* "TODAY" divider */
+.day-line {
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-style: segments(6, 4);
+}
+.day-chip {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 20;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 20;
+    -fx-padding: 2 10 2 10;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+
+/* message bubbles */
+.bubble-friend {
+    -fx-background-color: #8E1B16;
+    -fx-background-radius: 16 16 16 4;
+    -fx-padding: 10 18 10 18;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #F6EBD0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0.1, 0, 1);
+}
+.bubble-friend-top {
+    -fx-background-radius: 4 16 16 16;
+}
+.bubble-me {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 16 16 4 16;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 16 16 4 16;
+    -fx-padding: 10 18 10 18;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #F6EBD0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 4, 0.1, 0, 1);
+}
+.msg-time {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-text-fill: #655E49;
+}
+.sender-name {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #3F5F2E;
+}
+.sticker {
+    -fx-font-size: 26px;
+}
+
+/* message composer */
+.composer-bar {
+    -fx-background-color: #F6EBD0;
+    -fx-background-radius: 0 0 14 0;
+    -fx-border-color: #D0C6AC;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 18 12 18;
+}
+.composer {
+    -fx-background-color: #FBF0D5;
+    -fx-background-radius: 24;
+    -fx-border-color: #D0C6AC;
+    -fx-border-radius: 24;
+    -fx-padding: 4 6 4 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 4, 0.1, 0, 1);
+}
+.composer-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 6 4 6 4;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #201B0B;
+    -fx-prompt-text-fill: #655E49;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.composer-icon {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+    -fx-font-size: 15px;
+    -fx-text-fill: #655E49;
+    -fx-cursor: hand;
+}
+.composer-icon:hover {
+    -fx-text-fill: #201B0B;
+}
+.send-btn {
+    -fx-background-color: #3F5F2E;
+    -fx-background-radius: 20;
+    -fx-border-color: #5E804B;
+    -fx-border-radius: 20;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-font-size: 13px;
+    -fx-text-fill: #F6EBD0;
+    -fx-cursor: hand;
+}
+.send-btn:hover {
+    -fx-background-color: #2F4E1F;
+}
+
+/* ---------- Secret gift chat extras ---------- */
+.gold-tag {
+    -fx-background-color: #E9B949;
+    -fx-background-radius: 20;
+    -fx-padding: 2 10 2 10;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #261A00;
+}
+.member-dot {
+    -fx-background-radius: 20;
+    -fx-border-color: #F6EBD0;
+    -fx-border-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+    -fx-alignment: center;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+}
+.member-green  { -fx-background-color: #3F5F2E; -fx-text-fill: #F6EBD0; }
+.member-red    { -fx-background-color: #8E1B16; -fx-text-fill: #F6EBD0; }
+.member-gold   { -fx-background-color: #E9B949; -fx-text-fill: #261A00; }
+.member-maroon { -fx-background-color: #5C0E0C; -fx-text-fill: #F6EBD0; }
+
+.hidden-banner {
+    -fx-background-color: rgba(233, 185, 73, 0.25);
+    -fx-border-color: rgba(233, 185, 73, 0.6);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 9 24 9 24;
+}
+.hidden-banner-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #261A00;
+}
+
+/* small hint card in the top of the main area (from the Stitch sidebar card) */
+.hint-card {
+    -fx-background-color: rgba(106, 15, 13, 0.45);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(233, 185, 73, 0.7);
+    -fx-border-radius: 10;
+    -fx-padding: 8 14 8 14;
+}
+.hint-title {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: #E9B949;
+}
+.hint-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #E8CEB8;
+}

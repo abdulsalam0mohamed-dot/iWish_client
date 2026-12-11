@@ -1,0 +1,147 @@
+
+.root-bg {
+    -fx-background-color: linear-gradient(to bottom right, #8E1B14, #6B0F0C);
+}
+
+.script-text {
+    -fx-font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", cursive;
+    -fx-font-style: italic;
+    -fx-font-size: 30px;
+    -fx-text-fill: #FFE9B8;
+}
+.headline {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 46px;
+    -fx-text-fill: #FFE9B8;
+}
+.sub-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #FFD3C0;
+}
+.pill {
+    -fx-background-color: #5A0E0B;
+    -fx-background-radius: 20;
+    -fx-padding: 6 14 6 14;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFE9B8;
+}
+
+.receipt {
+    -fx-background-color: #F7EAD2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 25, 0, 0, 8);
+}
+.receipt-title {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 24px;
+    -fx-text-fill: #1B1B1B;
+}
+.heart {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-size: 18px;
+    -fx-text-fill: #B3261E;
+}
+.mono-small {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 10px;
+    -fx-text-fill: #3A3A3A;
+}
+.mono-label {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-text-fill: #1B1B1B;
+}
+.mono-tiny {
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 8px;
+    -fx-text-fill: #6B5B45;
+}
+.small-text {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #3A3A3A;
+}
+
+.receipt .separator .line {
+    -fx-border-color: #D8C6A3;
+    -fx-border-width: 1 0 0 0;
+}
+
+.receipt-input {
+    -fx-background-color: #FBEFD6;
+    -fx-background-radius: 12;
+    -fx-border-color: #EBD9B4;
+    -fx-border-radius: 12;
+    -fx-padding: 9 12 9 12;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-text-fill: #2B2B2B;
+    -fx-prompt-text-fill: #A8957A;
+}
+.receipt-input:focused {
+    -fx-border-color: #46692F;
+    -fx-border-width: 1.5;
+}
+
+.receipt-check {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #3A3A3A;
+}
+.receipt-check .box {
+    -fx-background-color: #EBD9B4;
+    -fx-background-radius: 3;
+}
+.receipt-check:selected .box {
+    -fx-background-color: #46692F;
+}
+.receipt-check:selected .mark {
+    -fx-background-color: white;
+}
+
+.receipt-link {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: #46692F;
+    -fx-underline: true;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.btn-green {
+    -fx-background-color: #46692F;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3);
+}
+.btn-green:hover   { -fx-background-color: #55803A; }
+.btn-green:pressed { -fx-background-color: #3A5A27; }
+
+.slot-bar    { -fx-fill: #46692F; -fx-stroke: transparent; }
+.slot-line   { -fx-fill: #1E1E1E; -fx-stroke: transparent; }
+.zigzag      { -fx-fill: #F7EAD2; -fx-stroke: transparent; }
+.balloon-y   { -fx-fill: #E8B94A; -fx-stroke: transparent; }
+.balloon-g   { -fx-fill: #7A9B5C; -fx-stroke: transparent; }
+.string      { -fx-stroke: rgba(255,255,255,0.6); -fx-stroke-width: 1; }
+.dot-gold    { -fx-fill: #E8A83A; -fx-stroke: transparent; }
+.dot-cream   { -fx-fill: #F0D9C8; -fx-stroke: transparent; }
+.dot-green   { -fx-fill: #4E6B3A; -fx-stroke: transparent; }
+.gift-fill   { -fx-fill: #46692F; -fx-stroke: transparent; }
+.gift-lid    { -fx-fill: #3A5A27; -fx-stroke: transparent; }
+.gift-ribbon { -fx-fill: #F7EAD2; -fx-stroke: transparent; }
+.gift-bow    { -fx-fill: transparent; -fx-stroke: #46692F; -fx-stroke-width: 2; }
+.barcode {
+    -fx-stroke: #1E1E1E;
+    -fx-stroke-width: 26;
+    -fx-stroke-line-cap: butt;
+    -fx-stroke-dash-array: 2 2 4 2 2 4 2 2 6 2 2 4 4 2 2 2 6 2 2 4 2 2 4 2 6 2 2 2 4 4 2 2 2 4 2 2 6 2 4 2 2 2 4 2 6 2 2 4;
+}
