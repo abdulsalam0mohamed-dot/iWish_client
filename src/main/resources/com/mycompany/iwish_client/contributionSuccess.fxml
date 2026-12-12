@@ -5,11 +5,9 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Polygon?>
 
-
-<StackPane prefHeight="800.0" prefWidth="1061.0" styleClass="cs-scrim" stylesheets="@contributionSuccess.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane prefHeight="800.0" prefWidth="1061.0" styleClass="cs-scrim" stylesheets="@contributionSuccess.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.ContributionSuccessController">
     <children>
         <VBox maxHeight="-Infinity" maxWidth="384.0" prefWidth="384.0" spacing="0.0" styleClass="cs-wrap" StackPane.alignment="CENTER">
             <children>
@@ -33,7 +31,7 @@
                         </StackPane>
 
                         <Label styleClass="cs-title" text="You are in!" />
-                        <Label fx:id="successMessage" id="successMessage" alignment="CENTER" maxWidth="Infinity" styleClass="cs-message" text="E£500 added. You joined the secret chat for Sara's Kindle." textAlignment="CENTER" wrapText="true" />
+                        <Label id="successMessage" fx:id="successMessage" alignment="CENTER" maxWidth="Infinity" styleClass="cs-message" text="E£500 added. You joined the secret chat for Sara's Kindle." textAlignment="CENTER" wrapText="true" />
 
                         <!-- Buttons -->
                         <VBox spacing="8.0">
@@ -41,8 +39,8 @@
                                 <Insets top="8.0" />
                             </padding>
                             <children>
-                                <Button fx:id="openChatButton" id="openChatButton" maxWidth="Infinity" styleClass="cs-btn-primary" text="Open secret chat" />
-                                <Button fx:id="backToListButton" id="backToListButton" maxWidth="Infinity" styleClass="cs-btn-secondary" text="Back to list" />
+                                <Button id="openChatButton" fx:id="openChatButton" maxWidth="Infinity" styleClass="cs-btn-primary" text="Open secret chat" />
+                                <Button id="backToListButton" fx:id="backToListButton" maxWidth="Infinity" styleClass="cs-btn-secondary" text="Back to list" />
                             </children>
                         </VBox>
 

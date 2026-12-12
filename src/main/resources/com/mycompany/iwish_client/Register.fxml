@@ -86,7 +86,7 @@
             <Label styleClass="field-label" text="CONFRIM PASSWORD" />
             <PasswordField promptText="••••••••" styleClass="field" />
             <CheckBox mnemonicParsing="false" text="I agree to the i-Wish terms" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="primary-btn" text="Create account" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToHome" styleClass="primary-btn" text="Create account" />
             <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
                   <Label styleClass="hint" text="Already have an account? " textAlignment="CENTER" />

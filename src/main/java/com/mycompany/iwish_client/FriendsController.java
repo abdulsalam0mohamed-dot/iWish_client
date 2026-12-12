@@ -143,5 +143,8 @@ public class FriendsController {
     private void goToFriendWishList() throws IOException {
         App.setRoot("friendWishlist");
     }
-
+    @FXML
+    private void logOut() throws IOException {
+        App.setRoot("signin");
+    }
 }
