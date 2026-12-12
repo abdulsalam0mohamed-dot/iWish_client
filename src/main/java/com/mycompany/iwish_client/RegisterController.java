@@ -17,4 +17,11 @@ public class RegisterController implements Initializable {
     private void goToSignIn() throws IOException {
         App.setRoot("signin");
     }
+    
+    @FXML
+private void goToHome() throws IOException {
+    App.setRoot("friends");
+}
+
+
 }
