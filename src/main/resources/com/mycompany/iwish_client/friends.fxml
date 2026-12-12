@@ -40,8 +40,7 @@
             <Button onAction="#openAddFriend" prefHeight="32.0" prefWidth="115.0" styleClass="btn-green" text="+ Add friend" />
          </children>
       </HBox>
-
-      
+      <Button layoutX="1150.0" layoutY="24.0" onAction="#logOut" prefHeight="32.0" prefWidth="90.0" styleClass="btn-cream" text="Log out" />
       <HBox alignment="CENTER_LEFT" layoutX="259.0" layoutY="150.0" prefHeight="96.0" prefWidth="981.0" spacing="16.0" styleClass="banner">
          <children>
           
