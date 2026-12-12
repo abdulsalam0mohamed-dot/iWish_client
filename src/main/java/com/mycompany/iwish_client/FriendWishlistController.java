@@ -1,5 +1,6 @@
 package com.mycompany.iwish_client;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 import javafx.fxml.FXML;
@@ -14,8 +15,6 @@ import javafx.scene.layout.VBox;
 public class FriendWishlistController {
 
     private static final int MIN_AMOUNT = 100;
-
-    // The selected item (hard-coded for now; later this will come from the server)
     private static final String ITEM_NAME = "Kindle Paperwhite";
     private static final String ITEM_SHORT_NAME = "Kindle";
     private static final String FRIEND_NAME = "Sara Adel";
@@ -38,15 +37,12 @@ public class FriendWishlistController {
     @FXML
     private Button contributeButton;
 
-    // The whole screen content (this is what we blur)
     @FXML
     private VBox content;
 
-    // The dark layer + "Confirm your contribution" card (included from confirmContribution.fxml)
     @FXML
     private StackPane confirmOverlay;
 
-    // The dark layer + "You are in!" card (included from contributionSuccess.fxml)
     @FXML
     private StackPane successOverlay;
 
@@ -64,21 +60,18 @@ public class FriendWishlistController {
     public void initialize() {
         chips = List.of(chip100, chip250, chip500, chip1000);
 
-        // The amount field accepts digits only (up to 7 digits)
         amountField.setTextFormatter(new TextFormatter<String>(change ->
                 change.getControlNewText().matches("\\d{0,7}") ? change : null));
 
-        // Each chip writes its amount into the field
         chip100.setOnAction(e -> amountField.setText("100"));
         chip250.setOnAction(e -> amountField.setText("250"));
         chip500.setOnAction(e -> amountField.setText("500"));
         chip1000.setOnAction(e -> amountField.setText("1000"));
 
-        // Whenever the amount changes (chip click or typing), refresh the screen
+   
         amountField.textProperty().addListener((obs, oldText, newText) -> refresh(newText));
         refresh(amountField.getText());
 
-        // ----- Confirm card -----
         confirmOverlay.setVisible(false);   // hidden until "Contribute" is clicked
 
         confirmItem = (Label) confirmOverlay.lookup("#confirmItem");
@@ -92,34 +85,36 @@ public class FriendWishlistController {
         backButton.setOnAction(e -> closeConfirm());
         confirmYesButton.setOnAction(e -> confirmContribution());
 
-        // ----- Success card ("You are in!") -----
+      
         successOverlay.setVisible(false);   // hidden until the contribution is confirmed
 
         successMessage = (Label) successOverlay.lookup("#successMessage");
         Button openChatButton = (Button) successOverlay.lookup("#openChatButton");
         Button backToListButton = (Button) successOverlay.lookup("#backToListButton");
 
-        openChatButton.setOnAction(e -> {
-            // TODO: open the secret chat screen, e.g. App.setRoot("chats");
-            closeSuccess();
-        });
+openChatButton.setOnAction(e -> {
+    closeSuccess();
+    try {
+        App.setRoot("secretGiftChat");
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
+});
         backToListButton.setOnAction(e -> closeSuccess());
     }
 
     private void refresh(String text) {
         int amount = text.isEmpty() ? 0 : Integer.parseInt(text);
 
-        // "Contribute E£500" (Locale.US keeps normal digits and commas)
         if (amount > 0) {
             contributeButton.setText("Contribute " + money(amount));
         } else {
             contributeButton.setText("Contribute");
         }
 
-        // Minimum contribution is E£100
+        
         contributeButton.setDisable(amount < MIN_AMOUNT);
 
-        // Highlight the chip that matches the amount (if any)
         for (Button chip : chips) {
             boolean selected = chip.getText().replace(",", "").equals(text);
             chip.getStyleClass().removeAll("chip-amount", "chip-amount-selected");
@@ -149,7 +144,6 @@ public class FriendWishlistController {
     private void confirmContribution() {
         int amount = Integer.parseInt(amountField.getText());
 
-        // TODO: send the contribution to the server here
 
         confirmOverlay.setVisible(false);          // hide the confirm card (blur stays)
         successMessage.setText(money(amount) + " added. You joined the secret chat for "
@@ -165,4 +159,14 @@ public class FriendWishlistController {
     private String money(int value) {
         return String.format(Locale.US, "E£%,d", value);
     }
+    
+        @FXML
+private void goTochat() throws IOException {
+    App.setRoot("chats");
 }
+    
+
+}
+
+
+    

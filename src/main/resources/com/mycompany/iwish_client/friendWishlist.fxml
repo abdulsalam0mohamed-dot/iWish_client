@@ -15,7 +15,7 @@
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
 
-<HBox prefHeight="800.0" prefWidth="1280.0" styleClass="root-bg" stylesheets="@friendWishlist.css" fx:controller="com.mycompany.iwish_client.FriendWishlistController" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+<HBox prefHeight="800.0" prefWidth="1280.0" styleClass="root-bg" stylesheets="@friendWishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.FriendWishlistController">
     <children>
 
         <!-- Shared sidebar (same on every screen) -->
@@ -51,7 +51,7 @@
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="messageButton" styleClass="btn-outline" text="Message" />
+                        <Button fx:id="messageButton" onAction="#goTochat" styleClass="btn-outline" text="Message" />
                         <MenuButton fx:id="moreMenu" popupSide="BOTTOM" styleClass="more-btn" text="···">
                             <items>
                                 <MenuItem fx:id="removeFriendItem" text="Remove friend" />
