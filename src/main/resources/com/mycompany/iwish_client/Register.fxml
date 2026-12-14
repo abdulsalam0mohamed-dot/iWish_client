@@ -69,28 +69,31 @@
                </children>
             </HBox>
             <Label styleClass="card-title" text="Create your account" />
+            <Label styleClass="field-label" text="USERNAME" />
+            <TextField fx:id="txtUsername" promptText="Your username" styleClass="field" />
             <Label styleClass="field-label" text="FULL NAME" />
-            <TextField promptText="Your full name" styleClass="field" />
+            <TextField fx:id="txtName" promptText="Your full name" styleClass="field" />
             <Label styleClass="field-label" text="EMAIL" />
-            <TextField promptText="you@example.com" styleClass="field" />
+            <TextField fx:id="txtEmail" promptText="you@example.com" styleClass="field" />
             <Label styleClass="field-label" text="BIRTHDAY" />
-            <DatePicker maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="309.0" styleClass="field" />
+            <DatePicker fx:id="dpBirthday" maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="309.0" styleClass="field" />
             <Label styleClass="hint" text="Your friends get a reminder" textAlignment="CENTER" />
             <Label styleClass="field-label" text="PASSWORD" />
             <VBox>
                <children>
-                  <PasswordField promptText="••••••••" styleClass="field" />
+                  <PasswordField fx:id="txtPassword" promptText="••••••••" styleClass="field" />
                </children>
             </VBox>
             <Label styleClass="hint" text="At least 8 characters" textAlignment="CENTER" />
-            <Label styleClass="field-label" text="CONFRIM PASSWORD" />
-            <PasswordField promptText="••••••••" styleClass="field" />
+            <Label styleClass="field-label" text="CONFIRM PASSWORD" />
+            <PasswordField fx:id="txtConfirmPassword" promptText="••••••••" styleClass="field" />
             <CheckBox mnemonicParsing="false" text="I agree to the i-Wish terms" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToHome" styleClass="primary-btn" text="Create account" />
+            <Label fx:id="lblMessage" textFill="RED" />
             <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
                   <Label styleClass="hint" text="Already have an account? " textAlignment="CENTER" />
-                <Hyperlink onAction="#goToSignIn" styleClass="signin-link" text="Sign in" />
+                  <Hyperlink onAction="#goToSignIn" styleClass="signin-link" text="Sign in" />
                </children>
             </HBox>
             <Line endX="190.20013427734375" endY="3.662109520519152E-5" startX="-100.0" styleClass="barcode" />
@@ -102,16 +105,11 @@
          </children>
       </VBox>
       <Region layoutX="815.0" layoutY="771.0" maxWidth="1.7976931348623157E308" prefHeight="19.0" prefWidth="354.0" styleClass="zigzag" />
-          <Pane layoutX="805.0" layoutY="46.0" prefHeight="14.0" prefWidth="374.0" styleClass="slot-hole" />
-
-      <!-- ============ Balloons (strings first, then balloons) ============ -->
+      <Pane layoutX="805.0" layoutY="46.0" prefHeight="14.0" prefWidth="374.0" styleClass="slot-hole" />
       <Line endX="413.0" endY="534.0" layoutX="190.0" layoutY="184.0" startX="413.0" startY="591.0" stroke="#ffffff59" />
       <Line endX="451.0" endY="548.0" layoutX="190.0" layoutY="184.0" startX="451.0" startY="591.0" stroke="#ffffff59" />
       <Ellipse fill="#e8b94a" layoutX="603.0" layoutY="685.0" radiusX="24.0" radiusY="33.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" styleClass="balloon-y" />
       <Ellipse fill="#7a9b5c" layoutX="641.0" layoutY="705.0" radiusX="24.0" radiusY="33.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" styleClass="balloon-g" />
       <Region layoutX="95.0" layoutY="166.0" maxWidth="1.7976931348623157E308" prefHeight="19.0" prefWidth="354.0" styleClass="zigzag" /> 
-          
    </children>
-   
-   
 </AnchorPane>
