@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" styleClass="friends-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.FriendsController">
+   <stylesheets>
+      <URL value="@friends.css" />
+      <URL value="@addfriend.css" />
+   </stylesheets>
+   <children>
+
+
+    <fx:include source="sideBar.fxml" />
+
+   
+      <Label layoutX="261.0" layoutY="34.0" styleClass="script-sm" text="your people," />
+      <Label layoutX="259.0" layoutY="54.0" styleClass="page-title" text="Friends" />
+
+      <HBox alignment="CENTER_RIGHT" layoutX="920.0" layoutY="70.0" spacing="10.0">
+         <children>
+            <TextField prefWidth="195.0" promptText="Search friends" styleClass="search-field" />
+            <Button onAction="#openAddFriend" prefHeight="32.0" prefWidth="115.0" styleClass="btn-green" text="+ Add friend" />
+         </children>
+      </HBox>
+      <Button layoutX="1150.0" layoutY="24.0" onAction="#logOut" prefHeight="32.0" prefWidth="90.0" styleClass="btn-cream" text="Log out" />
+      <HBox alignment="CENTER_LEFT" layoutX="259.0" layoutY="150.0" prefHeight="96.0" prefWidth="981.0" spacing="16.0" styleClass="banner">
+         <children>
+          
+            <Pane maxHeight="44.0" maxWidth="44.0" minHeight="44.0" minWidth="44.0" prefHeight="44.0" prefWidth="44.0">
+               <children>
+                  <SVGPath content="M22,6 L38,42 L6,42 Z" styleClass="hat" />
+                  <SVGPath content="M15,24 L29,24 L31,30 L13,30 Z" styleClass="hat-stripe" />
+                  <Circle layoutX="22.0" layoutY="5.0" radius="4.0" styleClass="hat-dot" />
+               </children>
+            </Pane>
+            <VBox alignment="CENTER_LEFT" spacing="3.0">
+               <children>
+                  <Label styleClass="banner-label" text="BIRTHDAY COMING UP · 12 DEC" />
+                  <Label styleClass="banner-title" text="Sara's birthday is in 3 days" />
+                  <Label styleClass="banner-sub" text="Kindle Paperwhite · EGP 1,100 of EGP 2,300 collected. EGP 1,200 to go." />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button prefHeight="32.0" prefWidth="90.0" styleClass="btn-cream" text="Chip in" />
+         </children>
+      </HBox>
+
+
+      <GridPane hgap="24.0" layoutX="259.0" layoutY="282.0" vgap="28.0">
+         <columnConstraints>
+            <ColumnConstraints maxWidth="311.0" minWidth="311.0" prefWidth="311.0" />
+            <ColumnConstraints maxWidth="311.0" minWidth="311.0" prefWidth="311.0" />
+            <ColumnConstraints maxWidth="311.0" minWidth="311.0" prefWidth="311.0" />
+         </columnConstraints>
+         <children>
+
+            <VBox maxWidth="311.0" prefWidth="311.0" styleClass="card-wrap" GridPane.columnIndex="0" GridPane.rowIndex="0">
+               <children>
+                  <VBox prefHeight="185.0" spacing="11.0" styleClass="friend-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-name" text="SARA ABDO" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label styleClass="card-date" text="BDAY · 12 DEC" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #1D5C7A;" styleClass="item-title" text="Kindle Paperwhite" />
+                        <Label styleClass="amount" text="EGP 1,100 of EGP 2,300" />
+                        <Pane minHeight="12.0" prefHeight="12.0">
+                           <children>
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-track" width="283.0" />
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-fill" width="135.0" />
+                              <Circle layoutX="135.0" layoutY="6.5" radius="5.0" styleClass="bar-knob" />
+                           </children>
+                        </Pane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-foot" text="3 ITEMS · 1 BOUGHT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L4.44,8 L8.89,0 L13.33,8 L17.77,0 L22.21,8 L26.66,0 L31.10,8 L35.54,0 L39.99,8 L44.43,0 L48.87,8 L53.31,0 L57.76,8 L62.20,0 L66.64,8 L71.09,0 L75.53,8 L79.97,0 L84.41,8 L88.86,0 L93.30,8 L97.74,0 L102.19,8 L106.63,0 L111.07,8 L115.51,0 L119.96,8 L124.40,0 L128.84,8 L133.29,0 L137.73,8 L142.17,0 L146.61,8 L151.06,0 L155.50,8 L159.94,0 L164.39,8 L168.83,0 L173.27,8 L177.71,0 L182.16,8 L186.60,0 L191.04,8 L195.49,0 L199.93,8 L204.37,0 L208.81,8 L213.26,0 L217.70,8 L222.14,0 L226.59,8 L231.03,0 L235.47,8 L239.91,0 L244.36,8 L248.80,0 L253.24,8 L257.69,0 L262.13,8 L266.57,0 L271.01,8 L275.46,0 L279.90,8 L284.34,0 L288.79,8 L293.23,0 L297.67,8 L302.11,0 L306.56,8 L311.00,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+
+
+            <VBox maxWidth="311.0" prefWidth="311.0" styleClass="card-wrap" GridPane.columnIndex="1" GridPane.rowIndex="0">
+               <children>
+                  <VBox prefHeight="185.0" spacing="11.0" styleClass="friend-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-name" text="OMAR NASSER" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label styleClass="card-date" text="BDAY · 21 DEC" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #B5541C;" styleClass="item-title" text="Coffee machine" />
+                        <Label styleClass="amount" text="EGP 6,300 of EGP 6,700" />
+                        <Pane minHeight="12.0" prefHeight="12.0">
+                           <children>
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-track" width="283.0" />
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-fill" width="266.0" />
+                              <Circle layoutX="266.0" layoutY="6.5" radius="5.0" styleClass="bar-knob" />
+                           </children>
+                        </Pane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-foot" text="2 ITEMS · 0 BOUGHT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L4.44,8 L8.89,0 L13.33,8 L17.77,0 L22.21,8 L26.66,0 L31.10,8 L35.54,0 L39.99,8 L44.43,0 L48.87,8 L53.31,0 L57.76,8 L62.20,0 L66.64,8 L71.09,0 L75.53,8 L79.97,0 L84.41,8 L88.86,0 L93.30,8 L97.74,0 L102.19,8 L106.63,0 L111.07,8 L115.51,0 L119.96,8 L124.40,0 L128.84,8 L133.29,0 L137.73,8 L142.17,0 L146.61,8 L151.06,0 L155.50,8 L159.94,0 L164.39,8 L168.83,0 L173.27,8 L177.71,0 L182.16,8 L186.60,0 L191.04,8 L195.49,0 L199.93,8 L204.37,0 L208.81,8 L213.26,0 L217.70,8 L222.14,0 L226.59,8 L231.03,0 L235.47,8 L239.91,0 L244.36,8 L248.80,0 L253.24,8 L257.69,0 L262.13,8 L266.57,0 L271.01,8 L275.46,0 L279.90,8 L284.34,0 L288.79,8 L293.23,0 L297.67,8 L302.11,0 L306.56,8 L311.00,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+
+          
+            <VBox maxWidth="311.0" prefWidth="311.0" styleClass="card-wrap" GridPane.columnIndex="2" GridPane.rowIndex="0">
+               <children>
+                  <VBox prefHeight="185.0" spacing="11.0" styleClass="friend-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-name" text="MARIAM TAREK" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label styleClass="card-date" text="BDAY · 02 JAN" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #2F2F2F;" styleClass="item-title" text="Camera lens" />
+                        <Label styleClass="amount" text="EGP 3,000 of EGP 8,500" />
+                        <Pane minHeight="12.0" prefHeight="12.0">
+                           <children>
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-track" width="283.0" />
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-fill" width="99.0" />
+                              <Circle layoutX="99.0" layoutY="6.5" radius="5.0" styleClass="bar-knob" />
+                           </children>
+                        </Pane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-foot" text="4 ITEMS · 1 BOUGHT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L4.44,8 L8.89,0 L13.33,8 L17.77,0 L22.21,8 L26.66,0 L31.10,8 L35.54,0 L39.99,8 L44.43,0 L48.87,8 L53.31,0 L57.76,8 L62.20,0 L66.64,8 L71.09,0 L75.53,8 L79.97,0 L84.41,8 L88.86,0 L93.30,8 L97.74,0 L102.19,8 L106.63,0 L111.07,8 L115.51,0 L119.96,8 L124.40,0 L128.84,8 L133.29,0 L137.73,8 L142.17,0 L146.61,8 L151.06,0 L155.50,8 L159.94,0 L164.39,8 L168.83,0 L173.27,8 L177.71,0 L182.16,8 L186.60,0 L191.04,8 L195.49,0 L199.93,8 L204.37,0 L208.81,8 L213.26,0 L217.70,8 L222.14,0 L226.59,8 L231.03,0 L235.47,8 L239.91,0 L244.36,8 L248.80,0 L253.24,8 L257.69,0 L262.13,8 L266.57,0 L271.01,8 L275.46,0 L279.90,8 L284.34,0 L288.79,8 L293.23,0 L297.67,8 L302.11,0 L306.56,8 L311.00,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+
+        
+            <VBox maxWidth="311.0" prefWidth="311.0" styleClass="card-wrap" GridPane.columnIndex="0" GridPane.rowIndex="1">
+               <children>
+                  <VBox prefHeight="185.0" spacing="11.0" styleClass="friend-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-name" text="HANA SAMIR" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label styleClass="card-date" text="BDAY · 14 JAN" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #1D5C7A;" styleClass="item-title" text="Air fryer" />
+                        <Label styleClass="amount" text="EGP 1,200 of EGP 3,500" />
+                        <Pane minHeight="12.0" prefHeight="12.0">
+                           <children>
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-track" width="283.0" />
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-fill" width="96.0" />
+                              <Circle layoutX="96.0" layoutY="6.5" radius="5.0" styleClass="bar-knob" />
+                           </children>
+                        </Pane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-foot" text="2 ITEMS · 0 BOUGHT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L4.44,8 L8.89,0 L13.33,8 L17.77,0 L22.21,8 L26.66,0 L31.10,8 L35.54,0 L39.99,8 L44.43,0 L48.87,8 L53.31,0 L57.76,8 L62.20,0 L66.64,8 L71.09,0 L75.53,8 L79.97,0 L84.41,8 L88.86,0 L93.30,8 L97.74,0 L102.19,8 L106.63,0 L111.07,8 L115.51,0 L119.96,8 L124.40,0 L128.84,8 L133.29,0 L137.73,8 L142.17,0 L146.61,8 L151.06,0 L155.50,8 L159.94,0 L164.39,8 L168.83,0 L173.27,8 L177.71,0 L182.16,8 L186.60,0 L191.04,8 L195.49,0 L199.93,8 L204.37,0 L208.81,8 L213.26,0 L217.70,8 L222.14,0 L226.59,8 L231.03,0 L235.47,8 L239.91,0 L244.36,8 L248.80,0 L253.24,8 L257.69,0 L262.13,8 L266.57,0 L271.01,8 L275.46,0 L279.90,8 L284.34,0 L288.79,8 L293.23,0 L297.67,8 L302.11,0 L306.56,8 L311.00,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+
+          
+            <VBox maxWidth="311.0" prefWidth="311.0" styleClass="card-wrap" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <VBox prefHeight="185.0" spacing="11.0" styleClass="friend-card">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-name" text="YOUSSEF ALI" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label styleClass="card-date" text="BDAY · 28 JAN" />
+                           </children>
+                        </HBox>
+                        <Label style="-fx-text-fill: #8E1B14;" styleClass="item-title" text="Smart watch" />
+                        <Label styleClass="amount" text="EGP 4,800 of EGP 9,000" />
+                        <Pane minHeight="12.0" prefHeight="12.0">
+                           <children>
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-track" width="283.0" />
+                              <Rectangle arcHeight="5.0" arcWidth="5.0" height="5.0" layoutY="4.0" styleClass="bar-fill" width="150.0" />
+                              <Circle layoutX="150.0" layoutY="6.5" radius="5.0" styleClass="bar-knob" />
+                           </children>
+                        </Pane>
+                        <Region VBox.vgrow="ALWAYS" />
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="card-foot" text="5 ITEMS · 2 BOUGHT" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink onAction="#goToFriendWishList" styleClass="card-link" text="VIEW LIST" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L4.44,8 L8.89,0 L13.33,8 L17.77,0 L22.21,8 L26.66,0 L31.10,8 L35.54,0 L39.99,8 L44.43,0 L48.87,8 L53.31,0 L57.76,8 L62.20,0 L66.64,8 L71.09,0 L75.53,8 L79.97,0 L84.41,8 L88.86,0 L93.30,8 L97.74,0 L102.19,8 L106.63,0 L111.07,8 L115.51,0 L119.96,8 L124.40,0 L128.84,8 L133.29,0 L137.73,8 L142.17,0 L146.61,8 L151.06,0 L155.50,8 L159.94,0 L164.39,8 L168.83,0 L173.27,8 L177.71,0 L182.16,8 L186.60,0 L191.04,8 L195.49,0 L199.93,8 L204.37,0 L208.81,8 L213.26,0 L217.70,8 L222.14,0 L226.59,8 L231.03,0 L235.47,8 L239.91,0 L244.36,8 L248.80,0 L253.24,8 L257.69,0 L262.13,8 L266.57,0 L271.01,8 L275.46,0 L279.90,8 L284.34,0 L288.79,8 L293.23,0 L297.67,8 L302.11,0 L306.56,8 L311.00,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+
+         </children>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+      </GridPane>
+
+     
+      <StackPane fx:id="addOverlay" alignment="TOP_CENTER" layoutX="0.0" layoutY="0.0" onMouseClicked="#closeAddFriend" prefHeight="900.0" prefWidth="1300.0" styleClass="overlay" visible="false">
+         <children>
+            <VBox maxWidth="520.0" onMouseClicked="#consumeClick" prefWidth="520.0" styleClass="card-wrap">
+               <StackPane.margin>
+                  <Insets left="219.0" top="170.0" />
+               </StackPane.margin>
+               <children>
+                  <VBox minHeight="300.0" spacing="16.0" styleClass="modal-card">
+                     <children>
+
+                      
+                        <HBox alignment="TOP_LEFT">
+                           <children>
+                              <VBox>
+                                 <children>
+                                    <Label styleClass="script-modal" text="find someone," />
+                                    <Label styleClass="modal-title" text="Add a friend" />
+                                 </children>
+                              </VBox>
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button onAction="#closeAddFriend" styleClass="modal-x" text="✕" />
+                           </children>
+                        </HBox>
+
+                      
+                        <HBox alignment="CENTER_LEFT" minHeight="42.0" spacing="10.0" styleClass="modal-search">
+                           <children>
+                              <Pane maxHeight="14.0" maxWidth="14.0" minHeight="14.0" minWidth="14.0" prefHeight="14.0" prefWidth="14.0">
+                                 <children>
+                                    <Circle layoutX="6.0" layoutY="6.0" radius="4.5" styleClass="mag" />
+                                    <Line endX="12.5" endY="12.5" startX="9.3" startY="9.3" styleClass="mag" />
+                                 </children>
+                              </Pane>
+                              <TextField fx:id="searchField" promptText="Search by name or email" styleClass="modal-search-field" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+
+                       <VBox fx:id="resultsBox" />
+             
+                     </children>
+                  </VBox>
+                  <SVGPath content="M0,0 L5,8 L10,0 L15,8 L20,0 L25,8 L30,0 L35,8 L40,0 L45,8 L50,0 L55,8 L60,0 L65,8 L70,0 L75,8 L80,0 L85,8 L90,0 L95,8 L100,0 L105,8 L110,0 L115,8 L120,0 L125,8 L130,0 L135,8 L140,0 L145,8 L150,0 L155,8 L160,0 L165,8 L170,0 L175,8 L180,0 L185,8 L190,0 L195,8 L200,0 L205,8 L210,0 L215,8 L220,0 L225,8 L230,0 L235,8 L240,0 L245,8 L250,0 L255,8 L260,0 L265,8 L270,0 L275,8 L280,0 L285,8 L290,0 L295,8 L300,0 L305,8 L310,0 L315,8 L320,0 L325,8 L330,0 L335,8 L340,0 L345,8 L350,0 L355,8 L360,0 L365,8 L370,0 L375,8 L380,0 L385,8 L390,0 L395,8 L400,0 L405,8 L410,0 L415,8 L420,0 L425,8 L430,0 L435,8 L440,0 L445,8 L450,0 L455,8 L460,0 L465,8 L470,0 L475,8 L480,0 L485,8 L490,0 L495,8 L500,0 L505,8 L510,0 L515,8 L520,0 Z" styleClass="zigzag" />
+               </children>
+            </VBox>
+         </children>
+      </StackPane>
+
+   </children>
+</AnchorPane>

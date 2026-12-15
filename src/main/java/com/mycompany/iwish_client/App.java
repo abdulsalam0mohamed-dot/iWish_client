@@ -5,22 +5,23 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
 
     private static Scene scene;
     private static String currentPage = "";
 
+    public static int currentUserId = -1;
+
     @Override
     public void start(Stage stage) throws IOException {
-        currentPage = "chats";
-        scene = new Scene(loadFXML("chats"), 1280, 800);
+        currentPage = "signin";
+        scene = new Scene(loadFXML("signin"), 1280, 800);
+        stage.setTitle("i-Wish");
         stage.setScene(scene);
+        stage.setResizable(false);
+        stage.centerOnScreen();
         stage.show();
     }
 
@@ -28,7 +29,6 @@ public class App extends Application {
         setRoot(fxml, fxml);
     }
 
-    // navPage = which sidebar item to highlight (e.g. secretGiftChat -> "chats")
     static void setRoot(String fxml, String navPage) throws IOException {
         currentPage = navPage;
         scene.setRoot(loadFXML(fxml));
@@ -46,5 +46,4 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
-
 }

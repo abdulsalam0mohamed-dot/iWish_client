@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" styleClass="root-bg" stylesheets="@signin.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.SignInController">
+   <children>
+
+      <Circle fill="#ffc71f" layoutX="57.0" layoutY="88.0" mouseTransparent="true" radius="6.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#4e6b3a" layoutX="237.0" layoutY="81.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#f0d9c8" layoutX="356.0" layoutY="191.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#f0d9c8" layoutX="688.0" layoutY="203.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#ffc71f" layoutX="64.0" layoutY="685.0" mouseTransparent="true" radius="6.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#4e6b3a" layoutX="493.0" layoutY="735.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#4e6b3a" layoutX="277.0" layoutY="705.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#ffc71f" layoutX="760.0" layoutY="760.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+      <Circle fill="#ffc71f" layoutX="1210.0" layoutY="740.0" mouseTransparent="true" radius="5.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+
+      <SVGPath content="M0,0 L5,9 L10,0 L15,9 L20,0 L25,9 L30,0 L35,9 L40,0 L45,9 L50,0 L55,9 L60,0 L65,9 L70,0 L75,9 L80,0 L85,9 L90,0 L95,9 L100,0 L105,9 L110,0 L115,9 L120,0 L125,9 L130,0 L135,9 L140,0 L145,9 L150,0 L155,9 L160,0 L165,9 L170,0 L175,9 L180,0 L185,9 L190,0 L195,9 L200,0 L205,9 L210,0 L215,9 L220,0 L225,9 L230,0 L235,9 L240,0 L245,9 L250,0 L255,9 L260,0 L265,9 L270,0 L275,9 L280,0 Z" layoutX="72.0" layoutY="218.0" styleClass="zigzag" />
+
+      <VBox layoutX="80.0" layoutY="232.0" prefHeight="380.0" prefWidth="560.0">
+         <children>
+            <Text fill="#ffe9b8" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="script-text" text="Wish for it," />
+            <Text fill="#ffe9b8" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="headline" text="Friends make it happen." wrappingWidth="560.0" />
+            <Text fill="#ffd3c0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="sub-text" text="Put together your wish list, send it to your loved ones, and let them chip in on your gift together. Every birthday a little more joyful." wrappingWidth="520.0">
+               <VBox.margin>
+                  <Insets top="24.0" />
+               </VBox.margin>
+            </Text>
+            <HBox spacing="12.0">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+               <children>
+                  <Label styleClass="pill" text="Friends only" />
+                  <Label styleClass="pill" text="Chip in together" />
+                  <Label styleClass="pill" text="Secret gift chat" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <Line endX="604.0" endY="732.0" startX="604.0" startY="800.0" stroke="#ffffff59" />
+      <Line endX="660.0" endY="757.0" startX="660.0" startY="800.0" stroke="#ffffff59" />
+      <Ellipse fill="#e8b94a" layoutX="604.0" layoutY="690.0" radiusX="30.0" radiusY="42.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" styleClass="balloon-y" />
+      <Ellipse fill="#7a9b5c" layoutX="660.0" layoutY="715.0" radiusX="30.0" radiusY="42.0" stroke="TRANSPARENT" strokeType="INSIDE" strokeWidth="0.0" styleClass="balloon-g" />
+
+      <Rectangle arcHeight="40.0" arcWidth="40.0" height="40.0" layoutX="780.0" layoutY="100.0" styleClass="slot-bar" width="420.0" />
+
+      <VBox alignment="TOP_CENTER" layoutX="800.0" layoutY="125.0" prefHeight="560.0" prefWidth="380.0" spacing="12.0" styleClass="receipt">
+         <padding>
+            <Insets bottom="18.0" left="24.0" right="24.0" top="28.0" />
+         </padding>
+         <children>
+            <Rectangle height="5.0" styleClass="slot-line" width="332.0" />
+            <HBox alignment="CENTER" spacing="4.0">
+               <children>
+                  <Label styleClass="receipt-title" text="Welcome back" />
+                  <Label styleClass="heart" text="&lt;3" />
+               </children>
+            </HBox>
+            <Separator />
+            <Label styleClass="mono-small" text="SIGN IN TO SEE YOUR FRIENDS' WISHES" wrapText="true" />
+
+            <Label alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="mono-label" text="USERNAME" />
+            <TextField fx:id="txtUsername" prefHeight="40.0" promptText="your username" styleClass="receipt-input" />
+
+            <Label alignment="CENTER_LEFT" maxWidth="Infinity" styleClass="mono-label" text="PASSWORD" />
+            <PasswordField fx:id="txtPassword" prefHeight="40.0" promptText="••••••••" styleClass="receipt-input" />
+
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <CheckBox selected="true" styleClass="receipt-check" text="Keep me signed in" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Hyperlink styleClass="receipt-link" text="Forgot?" />
+               </children>
+            </HBox>
+
+            <Button fx:id="signInBtn" maxWidth="Infinity" onAction="#goToHome" prefHeight="44.0" styleClass="btn-green" text="Sign in  →" />
+
+            <Label fx:id="lblError" textFill="RED" />
+
+            <HBox alignment="CENTER" spacing="4.0">
+               <children>
+                  <Label styleClass="small-text" text="New here?" />
+                  <Hyperlink onAction="#goToReg" styleClass="receipt-link" text="Create an account" />
+               </children>
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Pane maxHeight="30.0" maxWidth="30.0" minHeight="30.0" minWidth="30.0" prefHeight="30.0" prefWidth="30.0">
+               <children>
+                  <Rectangle height="15.0" layoutX="3.0" layoutY="13.0" styleClass="gift-fill" width="24.0" />
+                  <Rectangle height="6.0" layoutX="1.0" layoutY="8.0" styleClass="gift-lid" width="28.0" />
+                  <Rectangle height="19.0" layoutX="13.0" layoutY="8.0" styleClass="gift-ribbon" width="4.0" />
+                  <Circle layoutX="10.5" layoutY="5.0" radius="3.5" styleClass="gift-bow" />
+                  <Circle layoutX="19.5" layoutY="5.0" radius="3.5" styleClass="gift-bow" />
+               </children>
+            </Pane>
+
+            <Pane maxHeight="24.0" minHeight="24.0" prefHeight="24.0" prefWidth="332.0">
+               <children>
+                  <Line endX="332.0" layoutY="12.0" styleClass="barcode" />
+               </children>
+            </Pane>
+
+            <Label styleClass="mono-tiny" text="MADE FOR FRIENDS · I-WISH 1.0" />
+         </children>
+      </VBox>
+
+      <SVGPath content="M0,0 L5,9 L10,0 L15,9 L20,0 L25,9 L30,0 L35,9 L40,0 L45,9 L50,0 L55,9 L60,0 L65,9 L70,0 L75,9 L80,0 L85,9 L90,0 L95,9 L100,0 L105,9 L110,0 L115,9 L120,0 L125,9 L130,0 L135,9 L140,0 L145,9 L150,0 L155,9 L160,0 L165,9 L170,0 L175,9 L180,0 L185,9 L190,0 L195,9 L200,0 L205,9 L210,0 L215,9 L220,0 L225,9 L230,0 L235,9 L240,0 L245,9 L250,0 L255,9 L260,0 L265,9 L270,0 L275,9 L280,0 L285,9 L290,0 L295,9 L300,0 L305,9 L310,0 L315,9 L320,0 L325,9 L330,0 L335,9 L340,0 L345,9 L350,0 L355,9 L360,0 L365,9 L370,0 L375,9 L380,0 Z" layoutX="800.0" layoutY="685.0" styleClass="zigzag" />
+
+   </children>
+</AnchorPane>

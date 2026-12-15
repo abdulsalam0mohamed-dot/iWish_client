@@ -1,5 +1,9 @@
+
+
 .sidebar {
     -fx-background-color: #5A0E0B;
+    -fx-min-width: 200;  -fx-pref-width: 200;  -fx-max-width: 200;
+    -fx-min-height: 800; -fx-pref-height: 800; -fx-max-height: 800;
 }
 
 
