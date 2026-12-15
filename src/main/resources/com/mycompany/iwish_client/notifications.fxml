@@ -51,7 +51,7 @@
                                     <children>
                                         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="580.0" styleClass="receipt-scroll">
                                             <content>
-                                                <VBox styleClass="receipt-card">
+                                                <VBox fx:id="noticeList" styleClass="receipt-card">
                                                     <children>
 
                                                         <Label fx:id="newTag" styleClass="section-tag" text="NEW" />

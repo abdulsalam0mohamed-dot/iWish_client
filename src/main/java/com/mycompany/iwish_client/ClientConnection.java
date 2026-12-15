@@ -3,14 +3,35 @@ package com.mycompany.iwish_client;
 import java.io.*;
 import java.net.Socket;
 import java.security.MessageDigest;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import javafx.application.Platform;
 
 public class ClientConnection {
     private static final String SERVER_IP = "192.168.1.22";
     private static final int PORT = 5000;
-    
+
     private static Socket socket;
     private static PrintWriter out;
     private static BufferedReader in;
+
+    /*
+     * The server can send us messages at any time (a new chat, a gift notification...),
+     * not only as an answer to our requests. So ONE background thread reads every line:
+     *  - lines that start with a "push" word go to the Inbox (on the JavaFX thread)
+     *  - every other line is the answer to the request we just sent
+     */
+    private static final Set<String> PUSH_TYPES = new HashSet<>(Arrays.asList(
+            "NEW_CHAT", "NEW_GROUP_CHAT", "GROUP_INVITE",
+            "GIFT_RECEIVED", "GIFT_BOUGHT",
+            "FRIEND_REQUEST_NOTIFICATION", "FRIEND_REQUEST_ACCEPTED"));
+
+    private static final BlockingQueue<String> responses = new LinkedBlockingQueue<>();
+    private static Thread readerThread;
 
     public static boolean connect() {
         try {
@@ -18,6 +39,8 @@ public class ClientConnection {
                 socket = new Socket(SERVER_IP, PORT);
                 out = new PrintWriter(socket.getOutputStream(), true);
                 in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                responses.clear();
+                startReader(in);
             }
             return true;
         } catch (IOException e) {
@@ -26,15 +49,41 @@ public class ClientConnection {
         }
     }
 
-    public static String sendRequest(String message) {
+    private static void startReader(BufferedReader reader) {
+        readerThread = new Thread(() -> {
+            try {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String type = line.split("\\|", 2)[0];
+                    if (PUSH_TYPES.contains(type)) {
+                        String pushed = line;
+                        Platform.runLater(() -> Inbox.onPush(pushed));
+                    } else {
+                        responses.offer(line);
+                    }
+                }
+            } catch (IOException e) {
+                // socket closed (logout / server stopped)
+            }
+            responses.offer("ERROR|Connection lost");
+        }, "server-reader");
+        readerThread.setDaemon(true);
+        readerThread.start();
+    }
+
+    public static synchronized String sendRequest(String message) {
+        if (out == null || socket == null || socket.isClosed()) {
+            return "ERROR|Not connected";
+        }
         try {
             out.println(message);
-            return in.readLine();
-        } catch (IOException e) {
+            String answer = responses.poll(10, TimeUnit.SECONDS);
+            return answer != null ? answer : "ERROR|No answer from server";
+        } catch (InterruptedException e) {
             return "ERROR|Connection lost";
         }
     }
-    
+
     public static BufferedReader getReader() {
         return in;
     }
@@ -43,9 +92,11 @@ public class ClientConnection {
         try {
             if (socket != null) socket.close();
             socket = null;
+            out = null;
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Inbox.clear();
     }
 
     public static String login(String username, String password) {
@@ -101,7 +152,7 @@ public class ClientConnection {
     }
 
     public static String sendChat(int senderId, int receiverId, String message) {
-        return sendRequest("SEND_CHAT|" + senderId + "|" + receiverId + "|" + message);
+        return sendRequest("SEND_CHAT|" + senderId + "|" + receiverId + "|" + clean(message));
     }
 
     public static String createGroup(int creatorId, String userIdsCommaSeparated) {
@@ -109,8 +160,30 @@ public class ClientConnection {
     }
 
     public static String sendGroupChat(int senderId, int groupId, String message) {
-        return sendRequest("SEND_GROUP_CHAT|" + senderId + "|" + groupId + "|" + message);
+        return sendRequest("SEND_GROUP_CHAT|" + senderId + "|" + groupId + "|" + clean(message));
     }
+
+    /** Secret gift group: the gift owner is never a member. Answer: GROUP_CREATED|groupId */
+    public static String createGiftGroup(int creatorId, int ownerId, String giftName, String groupName, String memberIdsCommaSeparated) {
+        return sendRequest("CREATE_GIFT_GROUP|" + creatorId + "|" + ownerId + "|" + cleanName(giftName) + "|"
+                + cleanName(groupName) + "|" + memberIdsCommaSeparated);
+    }
+
+    /** The secret gift groups I am in. Answer: MY_GROUPS_SUCCESS|group;group;... */
+    public static String getMyGroups(int userId) {
+        return sendRequest("GET_MY_GROUPS|" + userId);
+    }
+
+    /** "|" separates fields and a new line ends a message, so they can't be inside the text. */
+    private static String clean(String text) {
+        return text == null ? "" : text.replace('|', '/').replace('\n', ' ').replace('\r', ' ');
+    }
+
+    /** Group and gift names also travel inside lists, so these list separators can't be in them either. */
+    private static String cleanName(String text) {
+        return clean(text).replace(';', ',').replace('~', '-').replace(':', ' ');
+    }
+
    private static String hashPassword(String password) {
     try {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -123,5 +196,5 @@ public class ClientConnection {
     } catch (Exception e) {
         throw new RuntimeException(e);
     }
-} 
+}
 }

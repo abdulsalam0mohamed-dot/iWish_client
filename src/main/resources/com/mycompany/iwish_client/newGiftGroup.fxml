@@ -207,7 +207,7 @@
                         </VBox>
 
                         <!-- Footer -->
-                        <Label styleClass="ng-note" text="🔒 SARA CAN'T SEE THIS GROUP OR WHO IS IN IT." />
+                        <Label fx:id="ngNote" styleClass="ng-note" text="🔒 SARA CAN'T SEE THIS GROUP OR WHO IS IN IT." />
                         <HBox alignment="CENTER_RIGHT" spacing="8.0">
                             <children>
                                 <Button fx:id="ngCancelButton" mnemonicParsing="false" styleClass="ng-cancel" text="Cancel" />

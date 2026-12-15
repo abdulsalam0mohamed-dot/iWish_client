@@ -54,8 +54,34 @@ public class GiftVideoPopup {
 
     /** Opens the pop-up with the sample video (if there is one in the resources). */
     public void show() {
+        show(sampleVideo());
+    }
+
+    private static String sampleVideo() {
         URL sample = App.class.getResource(SAMPLE_VIDEO);
-        show(sample == null ? null : sample.toExternalForm());
+        return sample == null ? null : sample.toExternalForm();
+    }
+
+    /**
+     * Opens the pop-up for a real gift (from the server's GIFT_RECEIVED message).
+     * @param buyers    e.g. "SARA ADEL - NOUR EL-SAYED"
+     * @param videoPath a URL (http:, file:) or a file path; if it can't be played, the sample video is used
+     */
+    public void showGift(String title, String buyers, String collected, String videoPath) {
+        ((Label) overlay.lookup("#giftTitleLabel")).setText(title);
+        ((Label) overlay.lookup("#buyersLabel")).setText(buyers.isEmpty() ? "" : "BOUGHT BY " + buyers.toUpperCase());
+        ((Label) overlay.lookup("#collectedLabel")).setText(collected);
+        show(videoUrl(videoPath));
+    }
+
+    /** Turns what the server sent into something Media can open, or falls back to the sample. */
+    private static String videoUrl(String path) {
+        if (path == null || path.trim().isEmpty()) return sampleVideo();
+        String p = path.trim();
+        if (p.startsWith("http:") || p.startsWith("https:") || p.startsWith("file:")) return p;
+        java.io.File f = new java.io.File(p);
+        if (f.isFile()) return f.toURI().toString();
+        return sampleVideo();   // e.g. the server's "video_path_here.mp4" placeholder
     }
 
     /**
@@ -129,7 +155,7 @@ public class GiftVideoPopup {
     }
 
     private void sayThanks() {
-        // TODO: open the chat with the buyers. For now just close the pop-up.
+        // open Chats, where the buyers are in the friend list
         hide();
         try {
             App.setRoot("chats");

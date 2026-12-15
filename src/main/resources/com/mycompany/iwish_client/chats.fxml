@@ -254,7 +254,7 @@
                                             <children>
                                                 <StackPane styleClass="avatar, avatar-green">
                                                     <children>
-                                                        <Label styleClass="avatar-text-light" text="SA" />
+                                                        <Label fx:id="threadAvatarText" styleClass="avatar-text-light" text="SA" />
                                                     </children>
                                                 </StackPane>
                                                 <VBox spacing="2.0">
@@ -263,7 +263,7 @@
                                                         <HBox alignment="CENTER_LEFT" spacing="6.0">
                                                             <children>
                                                                 <Circle radius="4.0" styleClass="status-dot" />
-                                                                <Label styleClass="thread-sub" text="Active now" />
+                                                                <Label fx:id="threadSub" styleClass="thread-sub" text="Active now" />
                                                             </children>
                                                         </HBox>
                                                     </children>
