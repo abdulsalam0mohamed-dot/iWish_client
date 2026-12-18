@@ -91,6 +91,7 @@ public class NotificationsController {
             return;   // design preview: keep the sample notifications
         }
 
+        Inbox.loadNotifications();
         showNotices();
         Inbox.setListener(type -> {
             showNotices();

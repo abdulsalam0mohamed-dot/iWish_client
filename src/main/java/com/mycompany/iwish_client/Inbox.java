@@ -65,7 +65,7 @@ public class Inbox {
         public final String type;     // GIFT_RECEIVED, GIFT_BOUGHT, FRIEND_REQUEST, FRIEND_ACCEPTED, GROUP_INVITE
         public final String title;
         public final String text;
-        public final String time;
+        public String time;
         public final String[] data;   // the raw message parts (the video notice needs them)
         public boolean unread = true;
 
@@ -144,7 +144,7 @@ public class Inbox {
                 case "GROUP_INVITE": {                   // GROUP_INVITE|<group>
                     Group g = parseGroup(p[1]);
                     if (g != null) {
-                        groups.put(g.id, g);
+                        groups.putIfAbsent(g.id, g);
                         if (notifySecretChats) {
                             String by = g.members.getOrDefault(g.creatorId, "A friend");
                             notices.add(0, new Notice("GROUP_INVITE", "You were added to \"" + g.groupName + "\"",
@@ -185,7 +185,7 @@ public class Inbox {
             System.out.println("Could not read server message: " + line);
             return;
         }
-        if (listener != null && App.getCurrentPage().equals(listenerPage)) {
+        if (!loadingSaved && listener != null && App.getCurrentPage().equals(listenerPage)) {
             listener.accept(type);
         }
     }
@@ -216,11 +216,19 @@ public class Inbox {
     }
 
     public static void markChatSeen(int friendId) {
-        seen.put("f" + friendId, chatWith(friendId).size());
+        saveSeen("f" + friendId, chatWith(friendId).size());
     }
 
     public static void markGroupSeen(Group g) {
-        seen.put("g" + g.id, g.messages.size());
+        saveSeen("g" + g.id, g.messages.size());
+    }
+
+    // remembers it on the server too, so the badges are right after the next login
+    private static void saveSeen(String key, int count) {
+        if (seen.getOrDefault(key, -1) != count) {
+            seen.put(key, count);
+            ClientConnection.markSeen(me(), key, count);
+        }
     }
 
     // ---------------- chats ----------------
@@ -256,6 +264,15 @@ public class Inbox {
 
     /** Gets the saved messages of my chats and groups once after login (this is how missed messages arrive). */
     public static void loadHistory(List<Friend> friends) {
+        if (historyLoaded.add("seen")) {
+            String answer = ClientConnection.getSeen(me());   // SEEN|f12~5;g3~2;
+            if (answer != null && answer.startsWith("SEEN|")) {
+                for (String row : answer.substring("SEEN|".length()).split(";")) {
+                    String[] m = row.split("~");
+                    if (m.length == 2) seen.put(m[0], Integer.parseInt(m[1]));
+                }
+            }
+        }
         for (Friend f : friends) {
             if (historyLoaded.add("f" + f.id)) {
                 List<ChatMessage> old = readHistory(ClientConnection.getChatHistory(me(), f.id), "CHAT_HISTORY|");
@@ -304,6 +321,35 @@ public class Inbox {
             if (list.get(i).mine) count = i + 1;
         }
         seen.put(key, count);
+    }
+
+    // ---------------- saved notifications ----------------
+
+    private static boolean loadingSaved = false;
+
+    /** Gets my saved notifications once after login (so the ones sent while I was offline show too). */
+    public static void loadNotifications() {
+        if (!historyLoaded.add("notifications")) return;
+        String answer = ClientConnection.getNotifications(me());   // NOTIFICATIONS|time~read~line;...
+        if (answer == null || !answer.startsWith("NOTIFICATIONS|")) return;
+
+        // the saved list already has everything that came live, so start again from it
+        notices.removeIf(n -> !n.type.equals("FRIEND_REQUEST"));
+        waiting.removeIf(l -> !l.startsWith("NEW_CHAT|") && !l.startsWith("NEW_GROUP_CHAT|")
+                && !l.startsWith("FRIEND_REQUEST_NOTIFICATION|"));
+
+        loadingSaved = true;
+        for (String row : answer.substring("NOTIFICATIONS|".length()).split(";")) {
+            String[] m = row.split("~", 3);
+            if (m.length < 3) continue;
+            int before = notices.size();
+            onPush(m[2]);
+            if (notices.size() > before) {
+                notices.get(0).time = m[0];
+                notices.get(0).unread = !m[1].equals("true");
+            }
+        }
+        loadingSaved = false;
     }
 
     // ---------------- friends ----------------
@@ -444,6 +490,7 @@ public class Inbox {
         for (Notice x : notices) {
             x.unread = false;
         }
+        ClientConnection.markNotificationsRead(me());
     }
 
     // ---------------- small helpers ----------------

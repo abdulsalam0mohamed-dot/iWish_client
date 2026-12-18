@@ -179,6 +179,25 @@ public class ClientConnection {
         return sendRequest("GET_GROUP_HISTORY|" + groupId + "|" + myId);
     }
 
+    /** My saved notifications, oldest first. Answer: NOTIFICATIONS|time~read~line;... */
+    public static String getNotifications(int userId) {
+        return sendRequest("GET_NOTIFICATIONS|" + userId);
+    }
+
+    public static String markNotificationsRead(int userId) {
+        return sendRequest("MARK_NOTIFICATIONS_READ|" + userId);
+    }
+
+    /** How many messages of a chat I have read ("f12" = friend 12, "g3" = group 3). */
+    public static String markSeen(int userId, String chatKey, int count) {
+        return sendRequest("MARK_SEEN|" + userId + "|" + chatKey + "|" + count);
+    }
+
+    /** Answer: SEEN|f12~5;g3~2; */
+    public static String getSeen(int userId) {
+        return sendRequest("GET_SEEN|" + userId);
+    }
+
     /** The secret gift groups I am in. Answer: MY_GROUPS_SUCCESS|group;group;... */
     public static String getMyGroups(int userId) {
         return sendRequest("GET_MY_GROUPS|" + userId);
