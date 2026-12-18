@@ -56,8 +56,8 @@ public class ClientConnection {
                 while ((line = reader.readLine()) != null) {
                     String type = line.split("\\|", 2)[0];
                     if (PUSH_TYPES.contains(type)) {
-                        String pushed = line;
-                        Platform.runLater(() -> Inbox.onPush(pushed));
+                        Inbox.waiting.add(line);
+                        Platform.runLater(Inbox::handleWaiting);
                     } else {
                         responses.offer(line);
                     }
@@ -167,6 +167,16 @@ public class ClientConnection {
     public static String createGiftGroup(int creatorId, int ownerId, String giftName, String groupName, String memberIdsCommaSeparated) {
         return sendRequest("CREATE_GIFT_GROUP|" + creatorId + "|" + ownerId + "|" + cleanName(giftName) + "|"
                 + cleanName(groupName) + "|" + memberIdsCommaSeparated);
+    }
+
+    /** Saved messages between me and a friend. Answer: CHAT_HISTORY|senderId~time~text;... */
+    public static String getChatHistory(int myId, int friendId) {
+        return sendRequest("GET_CHAT_HISTORY|" + myId + "|" + friendId);
+    }
+
+    /** Saved messages of a gift group. Answer: GROUP_HISTORY|senderId~time~text;... */
+    public static String getGroupHistory(int groupId, int myId) {
+        return sendRequest("GET_GROUP_HISTORY|" + groupId + "|" + myId);
     }
 
     /** The secret gift groups I am in. Answer: MY_GROUPS_SUCCESS|group;group;... */

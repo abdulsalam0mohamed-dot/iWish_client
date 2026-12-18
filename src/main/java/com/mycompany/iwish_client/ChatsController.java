@@ -76,6 +76,7 @@ public class ChatsController {
 
         friends = Inbox.loadFriends();
         Inbox.loadGroups();
+        Inbox.loadHistory(friends);
         for (Inbox.Friend f : friends) {
             if (f.id == ChatViews.openFriendId) openFriend = f;
         }

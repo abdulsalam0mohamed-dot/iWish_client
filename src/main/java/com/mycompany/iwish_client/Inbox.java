@@ -3,9 +3,12 @@ package com.mycompany.iwish_client;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
 
 /**
@@ -29,10 +32,14 @@ public class Inbox {
         public final String time;
 
         ChatMessage(int senderId, String text, boolean mine) {
+            this(senderId, text, mine, now());
+        }
+
+        ChatMessage(int senderId, String text, boolean mine, String time) {
             this.senderId = senderId;
             this.text = text;
             this.mine = mine;
-            this.time = now();
+            this.time = time;
         }
     }
 
@@ -103,6 +110,16 @@ public class Inbox {
     }
 
     /** Called on the JavaFX thread for every message the server pushes to us. */
+    // pushed lines from the server that the screen thread has not handled yet
+    static final ConcurrentLinkedQueue<String> waiting = new ConcurrentLinkedQueue<>();
+
+    public static void handleWaiting() {
+        String line;
+        while ((line = waiting.poll()) != null) {
+            onPush(line);
+        }
+    }
+
     public static void onPush(String line) {
         String[] p = line.split("\\|", -1);
         String type = p[0];
@@ -180,6 +197,8 @@ public class Inbox {
         groups.clear();
         notices.clear();
         seen.clear();
+        historyLoaded.clear();
+        waiting.clear();
         listener = null;
     }
 
@@ -228,6 +247,63 @@ public class Inbox {
             return true;
         }
         return false;
+    }
+
+    // ---------------- saved messages ----------------
+
+    // chats whose old messages we already got from the server since login ("f12", "g3")
+    private static final Set<String> historyLoaded = new HashSet<>();
+
+    /** Gets the saved messages of my chats and groups once after login (this is how missed messages arrive). */
+    public static void loadHistory(List<Friend> friends) {
+        for (Friend f : friends) {
+            if (historyLoaded.add("f" + f.id)) {
+                List<ChatMessage> old = readHistory(ClientConnection.getChatHistory(me(), f.id), "CHAT_HISTORY|");
+                if (old != null) {
+                    waiting.removeIf(l -> l.startsWith("NEW_CHAT|" + f.id + "|"));   // already in the history
+                    chats.put(f.id, old);
+                    seenUntilMyLastMessage("f" + f.id, old);
+                }
+            }
+        }
+        for (Group g : groups.values()) {
+            if (historyLoaded.add("g" + g.id)) {
+                List<ChatMessage> old = readHistory(ClientConnection.getGroupHistory(g.id, me()), "GROUP_HISTORY|");
+                if (old != null) {
+                    waiting.removeIf(l -> l.startsWith("NEW_GROUP_CHAT|" + g.id + "|"));   // already in the history
+                    g.messages.clear();
+                    g.messages.addAll(old);
+                    seenUntilMyLastMessage("g" + g.id, old);
+                }
+            }
+        }
+    }
+
+    // answer looks like: CHAT_HISTORY|senderId~time~text;senderId~time~text;
+    private static List<ChatMessage> readHistory(String answer, String start) {
+        if (answer == null || !answer.startsWith(start)) return null;
+        List<ChatMessage> list = new ArrayList<>();
+        for (String row : answer.substring(start.length()).split(";")) {
+            String[] m = row.split("~", 3);
+            if (m.length < 3) continue;
+            try {
+                int sender = Integer.parseInt(m[0]);
+                list.add(new ChatMessage(sender, m[2], sender == me(), m[1]));
+            } catch (NumberFormatException e) {
+                // skip a broken row
+            }
+        }
+        return list;
+    }
+
+    // messages after my last reply count as new (the ones I missed)
+    private static void seenUntilMyLastMessage(String key, List<ChatMessage> list) {
+        if (seen.containsKey(key)) return;
+        int count = 0;
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).mine) count = i + 1;
+        }
+        seen.put(key, count);
     }
 
     // ---------------- friends ----------------
