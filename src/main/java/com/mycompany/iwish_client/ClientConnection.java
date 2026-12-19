@@ -5,9 +5,10 @@ import java.net.Socket;
 import java.security.MessageDigest;
 
 public class ClientConnection {
-    private static final String SERVER_IP = "192.168.1.22";
+
+    private static final String SERVER_IP = "127.0.0.1";
     private static final int PORT = 5000;
-    
+
     private static Socket socket;
     private static PrintWriter out;
     private static BufferedReader in;
@@ -27,21 +28,28 @@ public class ClientConnection {
     }
 
     public static String sendRequest(String message) {
-        try {
-            out.println(message);
-            return in.readLine();
-        } catch (IOException e) {
-            return "ERROR|Connection lost";
+        if (!connect() || out == null) {
+            return "ERROR|Not connected";
+        } else {
+            try {
+                // out send request to server
+                out.println(message);
+//            recieve response client
+                return in.readLine();
+            } catch (IOException e) {
+                return "ERROR|Connection lost";
+            }
         }
     }
-    
-    public static BufferedReader getReader() {
-        return in;
-    }
 
+    /* public static BufferedReader getReader() {
+        return in;
+    }*/
     public static void disconnect() {
         try {
-            if (socket != null) socket.close();
+            if (socket != null) {
+                socket.close();
+            }
             socket = null;
         } catch (IOException e) {
             e.printStackTrace();
@@ -49,12 +57,12 @@ public class ClientConnection {
     }
 
     public static String login(String username, String password) {
-        connect();
+        //connect();
         return sendRequest("LOGIN|" + username + "|" + hashPassword(password));
     }
 
     public static String signup(String username, String email, String password, String name, String birthday) {
-        connect();
+//        connect();
         return sendRequest("SIGNUP|" + username + "|" + email + "|" + hashPassword(password) + "|" + name + "|" + birthday);
     }
 
@@ -88,6 +96,18 @@ public class ClientConnection {
         return sendRequest("GET_FRIENDS|" + userId);
     }
 
+    public static String searchUsers(int myId, String text) {
+        return sendRequest("SEARCH_USERS|" + myId + "|" + text.replace("|", " "));
+    }
+
+    public static String declineFriendRequest(int requestId) {
+        return sendRequest("DECLINE_REQUEST|" + requestId);
+    }
+
+    public static String cancelFriendRequest(int senderId, int receiverId) {
+        return sendRequest("CANCEL_REQUEST|" + senderId + "|" + receiverId);
+    }
+
     public static String sendFriendRequest(int senderId, int receiverId) {
         return sendRequest("SEND_REQUEST|" + senderId + "|" + receiverId);
     }
@@ -111,17 +131,26 @@ public class ClientConnection {
     public static String sendGroupChat(int senderId, int groupId, String message) {
         return sendRequest("SEND_GROUP_CHAT|" + senderId + "|" + groupId + "|" + message);
     }
-   private static String hashPassword(String password) {
-    try {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        byte[] hash = md.digest(password.getBytes("UTF-8"));
-        StringBuilder sb = new StringBuilder();
-        for (byte b : hash) {
-            sb.append(String.format("%02x", b));
-        }
-        return sb.toString();
-    } catch (Exception e) {
-        throw new RuntimeException(e);
+
+    public static String getSentFriendRequests(int userId) {
+        return sendRequest("GET_SENT_REQUESTS|" + userId);
     }
-} 
+
+    public static String removeFriend(int userId, int friendId) {
+        return sendRequest("REMOVE_FRIEND|" + userId + "|" + friendId);
+    }
+
+    private static String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
