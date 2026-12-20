@@ -3,11 +3,9 @@ package com.mycompany.iwish_client;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.function.Consumer;
 
@@ -32,14 +30,10 @@ public class Inbox {
         public final String time;
 
         ChatMessage(int senderId, String text, boolean mine) {
-            this(senderId, text, mine, now());
-        }
-
-        ChatMessage(int senderId, String text, boolean mine, String time) {
             this.senderId = senderId;
             this.text = text;
             this.mine = mine;
-            this.time = time;
+            this.time = now();
         }
     }
 
@@ -198,7 +192,7 @@ public class Inbox {
         groups.clear();
         notices.clear();
         seen.clear();
-        historyLoaded.clear();
+        notificationsLoaded = false;
         waiting.clear();
         listener = null;
     }
@@ -217,19 +211,11 @@ public class Inbox {
     }
 
     public static void markChatSeen(int friendId) {
-        saveSeen("f" + friendId, chatWith(friendId).size());
+        seen.put("f" + friendId, chatWith(friendId).size());
     }
 
     public static void markGroupSeen(Group g) {
-        saveSeen("g" + g.id, g.messages.size());
-    }
-
-    // remembers it on the server too, so the badges are right after the next login
-    private static void saveSeen(String key, int count) {
-        if (seen.getOrDefault(key, -1) != count) {
-            seen.put(key, count);
-            ClientConnection.markSeen(me(), key, count);
-        }
+        seen.put("g" + g.id, g.messages.size());
     }
 
     // ---------------- chats ----------------
@@ -258,79 +244,15 @@ public class Inbox {
         return false;
     }
 
-    // ---------------- saved messages ----------------
-
-    // chats whose old messages we already got from the server since login ("f12", "g3")
-    private static final Set<String> historyLoaded = new HashSet<>();
-
-    /** Gets the saved messages of my chats and groups once after login (this is how missed messages arrive). */
-    public static void loadHistory(List<Friend> friends) {
-        if (historyLoaded.add("seen")) {
-            String answer = ClientConnection.getSeen(me());   // SEEN|f12~5;g3~2;
-            if (answer != null && answer.startsWith("SEEN|")) {
-                for (String row : answer.substring("SEEN|".length()).split(";")) {
-                    String[] m = row.split("~");
-                    if (m.length == 2) seen.put(m[0], Integer.parseInt(m[1]));
-                }
-            }
-        }
-        for (Friend f : friends) {
-            if (historyLoaded.add("f" + f.id)) {
-                List<ChatMessage> old = readHistory(ClientConnection.getChatHistory(me(), f.id), "CHAT_HISTORY|");
-                if (old != null) {
-                    waiting.removeIf(l -> l.startsWith("NEW_CHAT|" + f.id + "|"));   // already in the history
-                    chats.put(f.id, old);
-                    seenUntilMyLastMessage("f" + f.id, old);
-                }
-            }
-        }
-        for (Group g : groups.values()) {
-            if (historyLoaded.add("g" + g.id)) {
-                List<ChatMessage> old = readHistory(ClientConnection.getGroupHistory(g.id, me()), "GROUP_HISTORY|");
-                if (old != null) {
-                    waiting.removeIf(l -> l.startsWith("NEW_GROUP_CHAT|" + g.id + "|"));   // already in the history
-                    g.messages.clear();
-                    g.messages.addAll(old);
-                    seenUntilMyLastMessage("g" + g.id, old);
-                }
-            }
-        }
-    }
-
-    // answer looks like: CHAT_HISTORY|senderId~time~text;senderId~time~text;
-    private static List<ChatMessage> readHistory(String answer, String start) {
-        if (answer == null || !answer.startsWith(start)) return null;
-        List<ChatMessage> list = new ArrayList<>();
-        for (String row : answer.substring(start.length()).split(";")) {
-            String[] m = row.split("~", 3);
-            if (m.length < 3) continue;
-            try {
-                int sender = Integer.parseInt(m[0]);
-                list.add(new ChatMessage(sender, m[2], sender == me(), m[1]));
-            } catch (NumberFormatException e) {
-                // skip a broken row
-            }
-        }
-        return list;
-    }
-
-    // messages after my last reply count as new (the ones I missed)
-    private static void seenUntilMyLastMessage(String key, List<ChatMessage> list) {
-        if (seen.containsKey(key)) return;
-        int count = 0;
-        for (int i = 0; i < list.size(); i++) {
-            if (list.get(i).mine) count = i + 1;
-        }
-        seen.put(key, count);
-    }
-
     // ---------------- saved notifications ----------------
 
     private static boolean loadingSaved = false;
+    private static boolean notificationsLoaded = false;
 
     /** Gets my saved notifications once after login (so the ones sent while I was offline show too). */
     public static void loadNotifications() {
-        if (!historyLoaded.add("notifications")) return;
+        if (notificationsLoaded) return;
+        notificationsLoaded = true;
         String answer = ClientConnection.getNotifications(me());   // NOTIFICATIONS|time~read~line;...
         if (answer == null || !answer.startsWith("NOTIFICATIONS|")) return;
 

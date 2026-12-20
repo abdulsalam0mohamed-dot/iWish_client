@@ -201,16 +201,6 @@ public class ClientConnection {
                 + cleanName(groupName) + "|" + memberIdsCommaSeparated);
     }
 
-    /** Saved messages between me and a friend. Answer: CHAT_HISTORY|senderId~time~text;... */
-    public static String getChatHistory(int myId, int friendId) {
-        return sendRequest("GET_CHAT_HISTORY|" + myId + "|" + friendId);
-    }
-
-    /** Saved messages of a gift group. Answer: GROUP_HISTORY|senderId~time~text;... */
-    public static String getGroupHistory(int groupId, int myId) {
-        return sendRequest("GET_GROUP_HISTORY|" + groupId + "|" + myId);
-    }
-
     /** My saved notifications, oldest first. Answer: NOTIFICATIONS|time~read~line;... */
     public static String getNotifications(int userId) {
         return sendRequest("GET_NOTIFICATIONS|" + userId);
@@ -218,16 +208,6 @@ public class ClientConnection {
 
     public static String markNotificationsRead(int userId) {
         return sendRequest("MARK_NOTIFICATIONS_READ|" + userId);
-    }
-
-    /** How many messages of a chat I have read ("f12" = friend 12, "g3" = group 3). */
-    public static String markSeen(int userId, String chatKey, int count) {
-        return sendRequest("MARK_SEEN|" + userId + "|" + chatKey + "|" + count);
-    }
-
-    /** Answer: SEEN|f12~5;g3~2; */
-    public static String getSeen(int userId) {
-        return sendRequest("GET_SEEN|" + userId);
     }
 
     /** The secret gift groups I am in. Answer: MY_GROUPS_SUCCESS|group;group;... */

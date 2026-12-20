@@ -84,7 +84,6 @@ public class SecretGiftChatController {
 
         friends = Inbox.loadFriends();
         Inbox.loadGroups();
-        Inbox.loadHistory(friends);
         group = Inbox.group(ChatViews.openGroupId);
         if (group == null && !Inbox.groups().isEmpty()) {
             group = Inbox.groups().get(0);
