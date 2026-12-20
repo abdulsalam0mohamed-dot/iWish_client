@@ -5,7 +5,7 @@ import java.net.Socket;
 import java.security.MessageDigest;
 
 public class ClientConnection {
-    private static final String SERVER_IP = "192.168.1.22";
+    private static final String SERVER_IP = "127.0.0.1";
     private static final int PORT = 5000;
     
     private static Socket socket;
@@ -26,7 +26,10 @@ public class ClientConnection {
         }
     }
 
-    public static String sendRequest(String message) {
+public static String sendRequest(String message) {
+        if (!connect() || out == null) {
+            return "ERROR|Not connected";
+        }
         try {
             out.println(message);
             return in.readLine();
@@ -71,13 +74,26 @@ public class ClientConnection {
     public static String getUserWishlist(int userId) {
         return sendRequest("GET_USER_WISHLIST|" + userId);
     }
-
+    
     public static String addWishItem(int userId, int itemId, double targetAmount) {
         return sendRequest("ADD_WISH_ITEM|" + userId + "|" + itemId + "|" + targetAmount);
     }
 
     public static String removeWishItem(int wishItemId, int userId) {
         return sendRequest("REMOVE_WISH_ITEM|" + wishItemId + "|" + userId);
+    }
+    
+        public static String addNewItem(int userId, String name, double price,double target, String category, String note, boolean visible) {      
+        name = name.replace("|", " ");
+        category = category.replace("|", " ");
+        note = note.replace("|", " ").replace("\n", " ");
+        return sendRequest("ADD_NEW_ITEM|" + userId + "|" + name + "|" + price + "|" + target
+                + "|" + category + "|" + note + "|" + (visible ? 1 : 0));
+    }
+        
+    
+    public static String editWishItem(int wishItemId, int userId, double newTarget) {
+        return sendRequest("EDIT_WISH_ITEM|" + wishItemId + "|" + userId + "|" + newTarget);
     }
 
     public static String contribute(int wishItemId, int contributorId, double amount) {
@@ -111,7 +127,8 @@ public class ClientConnection {
     public static String sendGroupChat(int senderId, int groupId, String message) {
         return sendRequest("SEND_GROUP_CHAT|" + senderId + "|" + groupId + "|" + message);
     }
-   private static String hashPassword(String password) {
+    
+    private static String hashPassword(String password) {
     try {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         byte[] hash = md.digest(password.getBytes("UTF-8"));
