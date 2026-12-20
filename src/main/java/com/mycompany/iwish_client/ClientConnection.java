@@ -65,14 +65,16 @@ public class ClientConnection {
             } catch (IOException e) {
                 // socket closed (logout / server stopped)
             }
-            responses.offer("ERROR|Connection lost");
+            if (reader == in) {   // not an old connection we already closed
+                responses.offer("ERROR|Connection lost");
+            }
         }, "server-reader");
         readerThread.setDaemon(true);
         readerThread.start();
     }
 
     public static synchronized String sendRequest(String message) {
-        if (out == null || socket == null || socket.isClosed()) {
+        if (!connect() || out == null) {
             return "ERROR|Not connected";
         }
         try {
@@ -93,6 +95,7 @@ public class ClientConnection {
             if (socket != null) socket.close();
             socket = null;
             out = null;
+            in = null;
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -131,12 +134,41 @@ public class ClientConnection {
         return sendRequest("REMOVE_WISH_ITEM|" + wishItemId + "|" + userId);
     }
 
+    public static String addNewItem(int userId, String name, double price, double target, String category, String note, boolean visible) {
+        return sendRequest("ADD_NEW_ITEM|" + userId + "|" + clean(name) + "|" + price + "|" + target
+                + "|" + clean(category) + "|" + clean(note) + "|" + (visible ? 1 : 0));
+    }
+
+    public static String editWishItem(int wishItemId, int userId, double newTarget) {
+        return sendRequest("EDIT_WISH_ITEM|" + wishItemId + "|" + userId + "|" + newTarget);
+    }
+
     public static String contribute(int wishItemId, int contributorId, double amount) {
         return sendRequest("CONTRIBUTE|" + wishItemId + "|" + contributorId + "|" + amount);
     }
 
     public static String getFriends(int userId) {
         return sendRequest("GET_FRIENDS|" + userId);
+    }
+
+    public static String searchUsers(int myId, String text) {
+        return sendRequest("SEARCH_USERS|" + myId + "|" + clean(text));
+    }
+
+    public static String declineFriendRequest(int requestId) {
+        return sendRequest("DECLINE_REQUEST|" + requestId);
+    }
+
+    public static String cancelFriendRequest(int senderId, int receiverId) {
+        return sendRequest("CANCEL_REQUEST|" + senderId + "|" + receiverId);
+    }
+
+    public static String getSentFriendRequests(int userId) {
+        return sendRequest("GET_SENT_REQUESTS|" + userId);
+    }
+
+    public static String removeFriend(int userId, int friendId) {
+        return sendRequest("REMOVE_FRIEND|" + userId + "|" + friendId);
     }
 
     public static String sendFriendRequest(int senderId, int receiverId) {

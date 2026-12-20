@@ -53,6 +53,7 @@ public class Inbox {
     public static class Friend {
         public final int id;
         public final String name;
+        public String birthday = "";
         public final List<String> giftIdeas = new ArrayList<>();   // items on the friend's wish list that still need money
 
         Friend(int id, String name) {
@@ -365,6 +366,7 @@ public class Inbox {
                 try {
                     int id = Integer.parseInt(f[0].trim());
                     Friend friend = byId.computeIfAbsent(id, k -> new Friend(id, f[1]));
+                    friend.birthday = f[2];
                     names.put(id, f[1]);
                     boolean hasItem = !f[3].equals("NONE") && !f[3].equals("null");
                     boolean stillOpen = Double.parseDouble(f[4]) < Double.parseDouble(f[5]);

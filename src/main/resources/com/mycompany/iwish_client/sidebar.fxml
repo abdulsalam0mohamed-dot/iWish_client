@@ -52,7 +52,7 @@
             <children>
                 <Label styleClass="nav-text" text="Requests" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Label styleClass="badge" text="2" />
+                <Label fx:id="requestsBadge" styleClass="badge" text="0" managed="false" visible="false" />
             </children>
         </HBox>
 
@@ -89,13 +89,13 @@
                 <StackPane maxHeight="30.0" maxWidth="30.0" minHeight="30.0" minWidth="30.0" prefHeight="30.0" prefWidth="30.0">
                     <children>
                         <Circle radius="15.0" styleClass="avatar-circle" />
-                        <Label styleClass="avatar-text" text="KK" />
+                       <Label fx:id="avatarText" styleClass="avatar-text" text="" />
                     </children>
                 </StackPane>
                 <VBox spacing="1.0">
                     <children>
-                        <Label styleClass="user-name" text="Kenzy Khaled" />
-                        <Label styleClass="user-mail" text="kenzykhaled@gmail.com" />
+                        <Label fx:id="userName" styleClass="user-name" text="" />
+<Label fx:id="userMail" styleClass="user-mail" text="" />
                     </children>
                 </VBox>
             </children>

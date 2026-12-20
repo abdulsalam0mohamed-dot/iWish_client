@@ -169,9 +169,14 @@ public class NotificationsController {
             String answer = ClientConnection.acceptFriendRequest(requestId);
             boolean ok = answer != null && answer.startsWith("ACCEPT_SUCCESS");
             actions.getChildren().setAll(ChatViews.label(ok ? "You are now friends 🎉" : "Could not accept, try again", "notif-time"));
+            SidebarController.refreshBadge();
         });
-        // the server has no "decline" command yet (Retage's card), so this only hides it here
-        decline.setOnAction(e -> actions.getChildren().setAll(ChatViews.label("Hidden", "notif-time")));
+        decline.setOnAction(e -> {
+            String answer = ClientConnection.declineFriendRequest(requestId);
+            boolean ok = answer != null && answer.startsWith("DECLINE_SUCCESS");
+            actions.getChildren().setAll(ChatViews.label(ok ? "Request declined" : "Could not decline, try again", "notif-time"));
+            SidebarController.refreshBadge();
+        });
 
         HBox row = baseRow("👤", "icon-red", senderName + " sent you a friend request",
                 "Accept to see each other's wish lists.", true, null);

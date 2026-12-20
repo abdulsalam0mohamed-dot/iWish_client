@@ -174,6 +174,13 @@ public class SecretGiftChatController {
     @FXML
     private void openItem() {
         try {
+            if (group != null) {
+                String birthday = "";
+                for (Inbox.Friend f : friends) {
+                    if (f.id == group.ownerId) birthday = f.birthday;
+                }
+                SelectedFriend.set(group.ownerId, group.ownerName, birthday);
+            }
             App.setRoot("friendWishlist", "friends");
         } catch (Exception ex) {
             System.out.println("friendWishlist screen could not open");

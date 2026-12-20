@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -14,19 +11,17 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" styleClass="friends-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" >
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" styleClass="friends-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.RequestsController">
    <stylesheets>
       <URL value="@requests.css" />
       <URL value="@friends.css" />
    </stylesheets>
    <children>
 
-   <fx:include source="sideBar.fxml" />
+      <fx:include source="sidebar.fxml" />
 
-   
       <Label layoutX="234.0" layoutY="26.0" styleClass="script-sm" text="new faces," />
       <HBox alignment="CENTER_LEFT" layoutX="232.0" layoutY="46.0" spacing="12.0">
          <children>
@@ -40,13 +35,11 @@
             </Pane>
          </children>
       </HBox>
-      <Label layoutX="234.0" layoutY="100.0" styleClass="sub-head" text="3 people want to add you · 2 requests you sent" />
+      <Label fx:id="subHead" layoutX="234.0" layoutY="100.0" styleClass="sub-head" text="" />
 
-   
       <VBox layoutX="232.0" layoutY="140.0" prefWidth="620.0" spacing="24.0">
          <children>
 
-          
             <VBox maxWidth="620.0" prefWidth="620.0" styleClass="card-wrap">
                <children>
                   <VBox spacing="2.0" styleClass="req-card">
@@ -54,7 +47,7 @@
                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                            <children>
                               <Label styleClass="req-title" text="Incoming" />
-                              <Label styleClass="count-badge" text="3" />
+                              <Label fx:id="incomingCount" styleClass="count-badge" text="0" />
                               <Region HBox.hgrow="ALWAYS" />
                               <Label styleClass="tag-mono" text="PENDING · REVIEW" />
                            </children>
@@ -63,91 +56,21 @@
                            </VBox.margin>
                         </HBox>
 
-                        
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" prefHeight="36.0" prefWidth="36.0">
-                                 <children>
-                                    <Circle radius="18.0" styleClass="avatar-dark" />
-                                    <Label styleClass="initials" text="MH" />
-                                 </children>
-                              </StackPane>
-                              <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
-                                 <children>
-                                    <Label styleClass="row-name" text="Mariam Hassan" />
-                                    <Label maxWidth="360.0" styleClass="row-sub" text="3 mutual friends: Sara Adel, Nour El-Sayed" wrapText="true" />
-                                 </children>
-                              </VBox>
-                              <Button prefHeight="28.0" prefWidth="58.0" styleClass="btn-accept" text="Accept" />
-                              <Button prefHeight="28.0" prefWidth="62.0" styleClass="btn-decline" text="Decline" />
-                           </children>
-                           <padding>
-                              <Insets bottom="10.0" top="10.0" />
-                           </padding>
-                        </HBox>
-                        <Separator styleClass="row-sep" />
-
-                      
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" prefHeight="36.0" prefWidth="36.0">
-                                 <children>
-                                    <Circle radius="18.0" styleClass="avatar-dark" />
-                                    <Label styleClass="initials" text="KF" />
-                                 </children>
-                              </StackPane>
-                              <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
-                                 <children>
-                                    <Label styleClass="row-name" text="Karim Fahty" />
-                                    <Label maxWidth="360.0" styleClass="row-sub" text="1 mutual friend: Youssef Tarek" wrapText="true" />
-                                 </children>
-                              </VBox>
-                              <Button prefHeight="28.0" prefWidth="58.0" styleClass="btn-accept" text="Accept" />
-                              <Button prefHeight="28.0" prefWidth="62.0" styleClass="btn-decline" text="Decline" />
-                           </children>
-                           <padding>
-                              <Insets bottom="10.0" top="10.0" />
-                           </padding>
-                        </HBox>
-                        <Separator styleClass="row-sep" />
-
-                       
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" prefHeight="36.0" prefWidth="36.0">
-                                 <children>
-                                    <Circle radius="18.0" styleClass="avatar-dark" />
-                                    <Label styleClass="initials" text="DM" />
-                                 </children>
-                              </StackPane>
-                              <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
-                                 <children>
-                                    <Label styleClass="row-name" text="Dina Mostafa" />
-                                    <Label maxWidth="360.0" styleClass="row-sub" text="No mutual friends · sent 3 days ago" wrapText="true" />
-                                 </children>
-                              </VBox>
-                              <Button prefHeight="28.0" prefWidth="58.0" styleClass="btn-accept" text="Accept" />
-                              <Button prefHeight="28.0" prefWidth="62.0" styleClass="btn-decline" text="Decline" />
-                           </children>
-                           <padding>
-                              <Insets bottom="10.0" top="10.0" />
-                           </padding>
-                        </HBox>
+                        <VBox fx:id="incomingList" />
                      </children>
                   </VBox>
                   <SVGPath content="M0,0 L5,8 L10,0 L15,8 L20,0 L25,8 L30,0 L35,8 L40,0 L45,8 L50,0 L55,8 L60,0 L65,8 L70,0 L75,8 L80,0 L85,8 L90,0 L95,8 L100,0 L105,8 L110,0 L115,8 L120,0 L125,8 L130,0 L135,8 L140,0 L145,8 L150,0 L155,8 L160,0 L165,8 L170,0 L175,8 L180,0 L185,8 L190,0 L195,8 L200,0 L205,8 L210,0 L215,8 L220,0 L225,8 L230,0 L235,8 L240,0 L245,8 L250,0 L255,8 L260,0 L265,8 L270,0 L275,8 L280,0 L285,8 L290,0 L295,8 L300,0 L305,8 L310,0 L315,8 L320,0 L325,8 L330,0 L335,8 L340,0 L345,8 L350,0 L355,8 L360,0 L365,8 L370,0 L375,8 L380,0 L385,8 L390,0 L395,8 L400,0 L405,8 L410,0 L415,8 L420,0 L425,8 L430,0 L435,8 L440,0 L445,8 L450,0 L455,8 L460,0 L465,8 L470,0 L475,8 L480,0 L485,8 L490,0 L495,8 L500,0 L505,8 L510,0 L515,8 L520,0 L525,8 L530,0 L535,8 L540,0 L545,8 L550,0 L555,8 L560,0 L565,8 L570,0 L575,8 L580,0 L585,8 L590,0 L595,8 L600,0 L605,8 L610,0 L615,8 L620,0 Z" styleClass="zigzag" />
                </children>
             </VBox>
 
-          
             <VBox maxWidth="620.0" prefWidth="620.0" styleClass="card-wrap">
                <children>
                   <VBox spacing="2.0" styleClass="req-card">
                      <children>
                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                            <children>
-                              <Label styleClass="req-title" text="Sent" />
-                              <Label styleClass="count-badge-gray" text="2" />
+                              <Label styleClass="req-title" text="Pending" />
+                              <Label fx:id="sentCount" styleClass="count-badge-gray" text="0" />
                               <Region HBox.hgrow="ALWAYS" />
                               <Label styleClass="tag-mono" text="AWAITING REPLY" />
                            </children>
@@ -156,44 +79,7 @@
                            </VBox.margin>
                         </HBox>
 
-                       
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" prefHeight="36.0" prefWidth="36.0">
-                                 <children>
-                                    <Circle radius="18.0" styleClass="avatar-dark" />
-                                    <Label styleClass="initials" text="AS" />
-                                 </children>
-                              </StackPane>
-                              <Label styleClass="row-name" text="Ahmed Samir" />
-                              <Region HBox.hgrow="ALWAYS" />
-                              <Label styleClass="status-pill" text="PENDING" />
-                              <Hyperlink styleClass="cancel-link" text="Cancel" />
-                           </children>
-                           <padding>
-                              <Insets bottom="10.0" top="10.0" />
-                           </padding>
-                        </HBox>
-                        <Separator styleClass="row-sep" />
-
-                       
-                        <HBox alignment="CENTER_LEFT" spacing="12.0">
-                           <children>
-                              <StackPane maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" prefHeight="36.0" prefWidth="36.0">
-                                 <children>
-                                    <Circle radius="18.0" styleClass="avatar-dark" />
-                                    <Label styleClass="initials" text="SN" />
-                                 </children>
-                              </StackPane>
-                              <Label styleClass="row-name" text="Salma Nabil" />
-                              <Region HBox.hgrow="ALWAYS" />
-                              <Label styleClass="status-pill" text="PENDING" />
-                              <Hyperlink styleClass="cancel-link" text="Cancel" />
-                           </children>
-                           <padding>
-                              <Insets bottom="10.0" top="10.0" />
-                           </padding>
-                        </HBox>
+                        <VBox fx:id="sentList" />
                      </children>
                   </VBox>
                   <SVGPath content="M0,0 L5,8 L10,0 L15,8 L20,0 L25,8 L30,0 L35,8 L40,0 L45,8 L50,0 L55,8 L60,0 L65,8 L70,0 L75,8 L80,0 L85,8 L90,0 L95,8 L100,0 L105,8 L110,0 L115,8 L120,0 L125,8 L130,0 L135,8 L140,0 L145,8 L150,0 L155,8 L160,0 L165,8 L170,0 L175,8 L180,0 L185,8 L190,0 L195,8 L200,0 L205,8 L210,0 L215,8 L220,0 L225,8 L230,0 L235,8 L240,0 L245,8 L250,0 L255,8 L260,0 L265,8 L270,0 L275,8 L280,0 L285,8 L290,0 L295,8 L300,0 L305,8 L310,0 L315,8 L320,0 L325,8 L330,0 L335,8 L340,0 L345,8 L350,0 L355,8 L360,0 L365,8 L370,0 L375,8 L380,0 L385,8 L390,0 L395,8 L400,0 L405,8 L410,0 L415,8 L420,0 L425,8 L430,0 L435,8 L440,0 L445,8 L450,0 L455,8 L460,0 L465,8 L470,0 L475,8 L480,0 L485,8 L490,0 L495,8 L500,0 L505,8 L510,0 L515,8 L520,0 L525,8 L530,0 L535,8 L540,0 L545,8 L550,0 L555,8 L560,0 L565,8 L570,0 L575,8 L580,0 L585,8 L590,0 L595,8 L600,0 L605,8 L610,0 L615,8 L620,0 Z" styleClass="zigzag" />
@@ -203,13 +89,11 @@
          </children>
       </VBox>
 
-     
       <VBox layoutX="884.0" layoutY="140.0" prefHeight="420.0" prefWidth="364.0" spacing="12.0" styleClass="guide-card">
          <children>
             <Label styleClass="guide-label" text="QUICK GUIDE" />
             <Label styleClass="guide-title" text="How friends work" />
 
-           
             <HBox alignment="TOP_LEFT" spacing="12.0">
                <children>
                   <StackPane maxHeight="22.0" maxWidth="22.0" minHeight="22.0" minWidth="22.0" prefHeight="22.0" prefWidth="22.0">
@@ -227,7 +111,6 @@
                </children>
             </HBox>
 
-            
             <HBox alignment="TOP_LEFT" spacing="12.0">
                <children>
                   <StackPane maxHeight="22.0" maxWidth="22.0" minHeight="22.0" minWidth="22.0" prefHeight="22.0" prefWidth="22.0">

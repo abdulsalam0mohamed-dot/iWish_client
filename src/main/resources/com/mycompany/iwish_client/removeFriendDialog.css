@@ -1,0 +1,69 @@
+.dialog-root {
+    -fx-background-color: transparent;
+}
+
+.dialog-card {
+    -fx-background-color: #F5E8D0;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 24, 0.2, 0, 8);
+}
+
+.dialog-icon-circle {
+    -fx-fill: #8E1B14;
+}
+
+.dialog-icon-text {
+    -fx-text-fill: #F5E8D0;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.dialog-script {
+    -fx-font-family: "Segoe Script", "Lucida Handwriting", cursive;
+    -fx-font-size: 13px;
+    -fx-text-fill: #B5541C;
+}
+
+.dialog-title {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E1A14;
+}
+
+.dialog-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #4A3F31;
+}
+
+.dialog-btn-remove {
+    -fx-background-color: #8E1B14;
+    -fx-background-radius: 18;
+    -fx-text-fill: #F5E8D0;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dialog-btn-remove:hover {
+    -fx-background-color: #A8241B;
+}
+
+.dialog-btn-remove:pressed {
+    -fx-background-color: #6F140F;
+}
+
+.dialog-btn-cancel {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-border-color: #8E1B14;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 18;
+    -fx-text-fill: #8E1B14;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.dialog-btn-cancel:hover {
+    -fx-background-color: rgba(142, 27, 20, 0.10);
+}

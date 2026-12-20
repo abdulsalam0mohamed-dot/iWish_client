@@ -40,9 +40,10 @@ public class SignInController implements Initializable {
             String[] parts = response.split("\\|");
             int userId = Integer.parseInt(parts[1]);
             String name = parts[2];
-            
+
             App.currentUserId = userId;
-            
+            UserSession.set(userId, name);   
+
             App.setRoot("friends");
         } else {
             if (lblError != null) lblError.setText("Invalid credentials.");

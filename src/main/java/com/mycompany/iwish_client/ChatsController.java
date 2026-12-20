@@ -138,6 +138,9 @@ public class ChatsController {
     @FXML
     private void openFriendWishList() {
         try {
+            if (openFriend != null) {
+                SelectedFriend.set(openFriend.id, openFriend.name, openFriend.birthday);
+            }
             App.setRoot("friendWishlist", "friends");
         } catch (Exception ex) {
             System.out.println("friendWishlist screen could not open");
