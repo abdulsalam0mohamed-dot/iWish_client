@@ -3,6 +3,7 @@ package com.mycompany.iwish_client;
 import java.io.*;
 import java.net.Socket;
 import java.security.MessageDigest;
+import java.net.SocketTimeoutException;
 
 public class ClientConnection {
 
@@ -17,6 +18,7 @@ public class ClientConnection {
         try {
             if (socket == null || socket.isClosed()) {
                 socket = new Socket(SERVER_IP, PORT);
+                 socket.setSoTimeout(10000);
                 out = new PrintWriter(socket.getOutputStream(), true);
                 in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             }
@@ -27,18 +29,34 @@ public class ClientConnection {
         }
     }
 
-    public static String sendRequest(String message) {
+    // messages the server pushes by itself (not replies to our requests)
+    public static final java.util.concurrent.ConcurrentLinkedQueue<String> pushes
+            = new java.util.concurrent.ConcurrentLinkedQueue<>();
+
+    private static boolean isPush(String line) {
+        return line != null && (line.startsWith("GIFT_RECEIVED|")
+                || line.startsWith("GIFT_BOUGHT|")
+                || line.startsWith("NEW_CHAT|")
+                || line.startsWith("NEW_GROUP_CHAT|"));
+    }
+
+    public static synchronized String sendRequest(String message) {
         if (!connect() || out == null) {
             return "ERROR|Not connected";
-        } else {
-            try {
-                // out send request to server
-                out.println(message);
-                // receive response client
-                return in.readLine();
-            } catch (IOException e) {
-                return "ERROR|Connection lost";
+        }
+        try {
+            out.println(message);
+            String line = in.readLine();
+            while (isPush(line)) {          // keep it aside and read the real reply
+                System.out.println("Server push: " + line);
+                pushes.add(line);
+                line = in.readLine();
             }
+            return line;
+        } catch (SocketTimeoutException e) {
+            return "ERROR|Timeout";
+        } catch (IOException e) {
+            return "ERROR|Connection lost";
         }
     }
 
