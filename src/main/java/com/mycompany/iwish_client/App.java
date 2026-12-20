@@ -13,6 +13,7 @@ public class App extends Application {
     private static String currentPage = "";
 
     public static int currentUserId = -1;
+    public static int viewedFriendId = -1;
 
     @Override
     public void start(Stage stage) throws IOException {
