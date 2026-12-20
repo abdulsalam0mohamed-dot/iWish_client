@@ -369,3 +369,13 @@
     -fx-font-weight: bold;
     -fx-text-fill: #3F5F2D;
 }
+
+.no-wishes {
+    -fx-background-color: rgba(142, 27, 20, 0.06);
+    -fx-background-radius: 10;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-font-style: italic;
+    -fx-text-fill: #8E1B14;
+    -fx-padding: 14 16 14 16;
+}

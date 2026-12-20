@@ -29,6 +29,7 @@ import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import javafx.geometry.Insets;
 import javafx.scene.layout.Pane;
 
 public class FriendsController {
@@ -288,7 +289,7 @@ public class FriendsController {
         }
     }
 
-        private VBox createFriendCard(FriendInfo fr) {
+private VBox createFriendCard(FriendInfo fr) {
         Label name = new Label(fr.name.toUpperCase());
         name.getStyleClass().add("card-name");
         Label date = new Label("B-DAY " + shortDate(fr.birthday));
@@ -322,7 +323,12 @@ public class FriendsController {
             }
         } else {
             Label none = new Label(fr.wishLoaded ? "No wishes yet" : "Loading...");
-            none.getStyleClass().add("card-amounts");
+            none.getStyleClass().add("no-wishes");
+            none.setMaxWidth(Double.MAX_VALUE);
+            none.setMaxHeight(Double.MAX_VALUE);
+            none.setAlignment(Pos.CENTER);
+            VBox.setVgrow(none, Priority.ALWAYS);
+            VBox.setMargin(none, new Insets(15, 10, 15, 10));  
             card.getChildren().add(none);
         }
 
