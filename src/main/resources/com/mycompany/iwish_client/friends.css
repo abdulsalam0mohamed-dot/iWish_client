@@ -334,3 +334,38 @@
     -fx-background-color: #8E1513;
     -fx-text-fill: #FAEFD6;
 }
+
+.card-item {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #201B0B;
+}
+
+.card-amounts {
+    -fx-font-size: 15px;
+    -fx-text-fill: #5A5340;
+}
+
+.pg-track {
+    -fx-background-color: #D0C6AC;
+    -fx-background-radius: 5;
+}
+
+.pg-fill {
+    -fx-background-color: #3F5F2D;
+    -fx-background-radius: 5;
+}
+
+.pg-knob {
+    -fx-fill: #E8B94A;
+    -fx-stroke: #F6EBD0;
+    -fx-stroke-width: 2;
+}
+
+.card-funded {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3F5F2D;
+}

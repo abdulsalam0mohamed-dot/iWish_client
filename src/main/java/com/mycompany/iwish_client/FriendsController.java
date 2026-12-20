@@ -27,6 +27,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import javafx.scene.layout.Pane;
 
 public class FriendsController {
 
@@ -58,6 +61,12 @@ public class FriendsController {
 
         final String id, name, birthday;
         int itemsCount = 0;
+        volatile double target = 0;
+        volatile double collected = 0;
+        volatile boolean wishLoaded = false;
+        volatile String itemName = "";
+        volatile boolean funded = false;
+        
 
         FriendInfo(String id, String name, String birthday) {
             this.id = id;
@@ -128,8 +137,63 @@ public class FriendsController {
 
         updateBanner();
         applyFriendsFilter();
+           loadProgress();
     }
 
+        private void loadProgress() {
+        final List<FriendInfo> snapshot = new ArrayList<>(allFriends);
+        background(() -> {
+            String prefix = "USER_WISHLIST_SUCCESS|";
+            for (FriendInfo fr : snapshot) {
+                String r = ClientConnection.getUserWishlist(Integer.parseInt(fr.id));
+
+                int count = 0;
+                String[] firstRow = null;   // first item overall
+                String[] openRow = null;    // first item that is not funded yet
+
+                if (r != null && r.startsWith(prefix)) {
+                    String data = r.substring(prefix.length());
+                    if (!data.isBlank()) {
+                        for (String row : data.split(";")) {
+                            String[] f = row.split(",");
+                            if (f.length < 7) {
+                                continue;
+                            }
+                            count++;
+                            if (firstRow == null) {
+                                firstRow = f;
+                            }
+                            if (openRow == null && f[6].equals("false")) {
+                                openRow = f;
+                            }
+                        }
+                    }
+                }
+
+                // prefer the first unfunded item, otherwise show the first one (funded)
+                String[] chosen = openRow != null ? openRow : firstRow;
+                String itemName = "";
+                double target = 0, collected = 0;
+                if (chosen != null) {
+                    try {
+                        itemName = chosen[2];
+                        target = Double.parseDouble(chosen[4]);
+                        collected = Double.parseDouble(chosen[5]);
+                    } catch (NumberFormatException ignored) {
+                    }
+                }
+
+                fr.itemName = itemName;
+                fr.target = target;
+                fr.collected = collected;
+                fr.funded = chosen != null && openRow == null;   // all items are funded
+                fr.itemsCount = count;
+                fr.wishLoaded = true;
+            }
+            Platform.runLater(this::applyFriendsFilter);
+        });
+    }
+    
        private void updateBanner() {
         FriendInfo next = null;
         long best = 9999;
@@ -224,17 +288,48 @@ public class FriendsController {
         }
     }
 
-    private VBox createFriendCard(FriendInfo fr) {
+        private VBox createFriendCard(FriendInfo fr) {
         Label name = new Label(fr.name.toUpperCase());
         name.getStyleClass().add("card-name");
-        Label date = new Label("BDAY · " + fr.birthday);
+        Label date = new Label("B-DAY " + shortDate(fr.birthday));
         date.getStyleClass().add("card-date");
         Region sp1 = new Region();
         HBox.setHgrow(sp1, Priority.ALWAYS);
         HBox top = new HBox(name, sp1, date);
         top.setAlignment(Pos.CENTER_LEFT);
 
-        Label foot = new Label(fr.itemsCount + " ITEMS");
+        VBox card = new VBox(10);
+        card.setPrefHeight(185);
+        card.getStyleClass().add("friend-card");
+        card.getChildren().add(top);
+
+        boolean hasItems = fr.wishLoaded && fr.itemsCount > 0;
+        if (hasItems) {
+            Label item = new Label(fr.itemName);
+            item.getStyleClass().add("card-item");
+            item.setMaxWidth(Double.MAX_VALUE);
+
+            Label amounts = new Label(money(fr.collected) + " of " + money(fr.target));
+            amounts.getStyleClass().add("card-amounts");
+
+            double progress = fr.target > 0 ? Math.min(1.0, fr.collected / fr.target) : 0;
+            card.getChildren().addAll(item, amounts, createProgress(progress));
+
+            if (fr.funded) {
+                Label funded = new Label("\u2713 FULLY FUNDED");
+                funded.getStyleClass().add("card-funded");
+                card.getChildren().add(funded);
+            }
+        } else {
+            Label none = new Label(fr.wishLoaded ? "No wishes yet" : "Loading...");
+            none.getStyleClass().add("card-amounts");
+            card.getChildren().add(none);
+        }
+
+        Region grow = new Region();
+        VBox.setVgrow(grow, Priority.ALWAYS);
+
+        Label foot = new Label(fr.itemsCount + (fr.itemsCount == 1 ? " WISH" : " WISHES"));
         foot.getStyleClass().add("card-foot");
         Hyperlink view = new Hyperlink("VIEW LIST");
         view.getStyleClass().add("card-link");
@@ -250,13 +345,7 @@ public class FriendsController {
         HBox.setHgrow(sp2, Priority.ALWAYS);
         HBox bottom = new HBox(foot, sp2, view);
         bottom.setAlignment(Pos.CENTER_LEFT);
-
-        Region grow = new Region();
-        VBox.setVgrow(grow, Priority.ALWAYS);
-
-        VBox card = new VBox(11, top, grow, bottom);
-        card.setPrefHeight(185);
-        card.getStyleClass().add("friend-card");
+        card.getChildren().addAll(grow, bottom);
 
         SVGPath zigzag = new SVGPath();
         StringBuilder p = new StringBuilder("M0,0 ");
@@ -274,6 +363,45 @@ public class FriendsController {
         wrap.setPrefWidth(311);
         wrap.getStyleClass().add("card-wrap");
         return wrap;
+    }
+
+    private Pane createProgress(double progress) {
+        Region track = new Region();
+        track.getStyleClass().add("pg-track");
+        Region fill = new Region();
+        fill.getStyleClass().add("pg-fill");
+        track.setManaged(false);
+        fill.setManaged(false);
+        Circle knob = new Circle(8);
+        knob.getStyleClass().add("pg-knob");
+
+        Pane box = new Pane(track, fill, knob);
+        box.setMinHeight(16);
+        box.setPrefHeight(16);
+        box.setMaxHeight(16);
+
+        box.widthProperty().addListener((obs, o, w) -> {
+            double width = w.doubleValue();
+            double filled = width * progress;
+            track.resizeRelocate(0, 4, width, 8);
+            fill.resizeRelocate(0, 4, filled, 8);
+            knob.setCenterX(Math.max(8, Math.min(filled, width - 8)));
+            knob.setCenterY(8);
+        });
+        return box;
+    }
+
+    private String money(double value) {
+        return String.format(Locale.US, "E\u00A3%,d", (long) value);
+    }
+
+    private String shortDate(String birthday) {
+        try {
+            return LocalDate.parse(birthday.substring(0, 10))
+                    .format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)).toUpperCase();
+        } catch (Exception e) {
+            return birthday;
+        }
     }
 
     // ---------------- Add friend overlay ----------------
