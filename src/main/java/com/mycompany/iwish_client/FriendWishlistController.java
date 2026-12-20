@@ -25,7 +25,7 @@ import javafx.scene.layout.Region;
 
 public class FriendWishlistController {
 
-    private static final int MIN_AMOUNT = 100;
+    private static final int MIN_AMOUNT = 0;
 
     private String itemName = "";
     private String itemShortName = "";
@@ -345,6 +345,8 @@ public class FriendWishlistController {
         return String.format(Locale.US, "E£%,d", value);
     }
 
+    
+    
     @FXML
     private void goTochat() throws IOException {
         App.setRoot("chats");
