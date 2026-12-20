@@ -35,7 +35,7 @@
                                     <children>
                                         <Label styleClass="script-hello" text="good news," />
                                         <Label styleClass="page-title" text="Notifications" />
-                                        <Label fx:id="summaryLabel" styleClass="subtitle" text="3 new - 6 in the last week" />
+                                        <Label fx:id="summaryLabel" styleClass="subtitle" text="2 new - 5 in the last week" />
                                     </children>
                                 </VBox>
                                 <Region HBox.hgrow="ALWAYS" />
@@ -111,33 +111,8 @@
                                                             </children>
                                                         </HBox>
 
-                                                        <!-- Friend request -->
-                                                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="notif-row">
-                                                            <children>
-                                                                <StackPane styleClass="notif-icon, icon-red">
-                                                                    <children>
-                                                                        <Label styleClass="notif-icon-text" text="👤" />
-                                                                    </children>
-                                                                </StackPane>
-                                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                                                    <children>
-                                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                                                            <children>
-                                                                                <Label styleClass="notif-title" text="Mariam Hassan sent you a friend request" />
-                                                                                <Circle fx:id="newDot3" radius="4.0" styleClass="new-dot" />
-                                                                            </children>
-                                                                        </HBox>
-                                                                        <Label styleClass="notif-text" text="2 mutual friends - Sara Adel, Nour El-Sayed" />
-                                                                    </children>
-                                                                </VBox>
-                                                                <HBox fx:id="requestActions" alignment="CENTER_RIGHT" spacing="6.0">
-                                                                    <children>
-                                                                        <Button fx:id="acceptButton" mnemonicParsing="false" onAction="#acceptRequest" styleClass="btn-accept" text="Accept" />
-                                                                        <Button fx:id="declineButton" mnemonicParsing="false" onAction="#declineRequest" styleClass="btn-decline" text="Decline" />
-                                                                    </children>
-                                                                </HBox>
-                                                            </children>
-                                                        </HBox>
+                                                        <!-- Real friend requests are added here from the database -->
+                                                        <VBox fx:id="requestsBox" managed="false" visible="false" />
 
                                                         <!-- Contribution -->
                                                         <HBox alignment="TOP_LEFT" spacing="12.0" styleClass="notif-row, notif-row-last">

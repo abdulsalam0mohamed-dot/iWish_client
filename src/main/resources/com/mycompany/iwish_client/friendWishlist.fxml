@@ -5,13 +5,11 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
 
@@ -36,15 +34,16 @@
                     <children>
                         <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0" styleClass="friend-avatar">
                             <children>
-                            <Label fx:id="avatarText" styleClass="friend-avatar-text" text="SA" />
+                            <Label fx:id="avatarText" styleClass="friend-avatar-text" text="" />
                             </children>
                         </StackPane>
                         <VBox spacing="2.0">
                             <children>
-                               <Label fx:id="headerName" styleClass="page-title" text="Sara's Wish List" />
+                               <Label fx:id="headerName" styleClass="page-title" text="" />
                                 <HBox alignment="CENTER_LEFT" spacing="6.0">
                                     <children>
-                                        <Label fx:id="headerSub" styleClass="subtitle" text="4 items - updated 2 December - birthday in 5 days" />
+                                        <Label fx:id="headerSub" styleClass="subtitle" text="" />
+                                        <Label fx:id="subtitleLabel" styleClass="subtitle" text="" />
                                         <Label styleClass="party-icon" text="🎉" />
                                     </children>
                                 </HBox>
@@ -71,12 +70,13 @@
                                     <children>
                                         <HBox alignment="CENTER" spacing="6.0" styleClass="receipt-header">
                                             <children>
-                                               <Label fx:id="receiptTitle" styleClass="receipt-title" text="Sara's Wish List" />
+                                               <Label fx:id="receiptTitle" styleClass="receipt-title" text="" />
                                                 <Label styleClass="receipt-heart" text="&lt;3" />
                                             </children>
                                         </HBox>
                                         <Label styleClass="section-tag" text="ITEMS" />
-                                        
+
+                          <!-- Items are added here from the database -->
                           <VBox fx:id="itemsBox" spacing="0.0" />
 
                                         <VBox alignment="CENTER" spacing="6.0">
@@ -124,7 +124,7 @@
                                                 <Rectangle height="36.0" styleClass="bar" width="8.5" />
                                                     </children>
                                                 </HBox>
-                                                <Label styleClass="caption" text="HAPPY BIRTHDAY SARA - 12 DEC" />
+                                                <Label fx:id="captionLabel" styleClass="caption" text="" />
                                             </children>
                                         </VBox>
                                     </children>
@@ -140,8 +140,8 @@
 
                                 <VBox spacing="3.0" styleClass="selected-item">
                                     <children>
-                                        <Label fx:id="selName" styleClass="selected-name" text="Kindle Paperwhite" />
-                                        <Label fx:id="selSub" styleClass="selected-sub" text="Sara's wish list - 5 contributors" />
+                                        <Label fx:id="selName" styleClass="selected-name" text="" />
+                                        <Label fx:id="selSub" styleClass="selected-sub" text="" />
                                     </children>
                                 </VBox>
 
@@ -149,19 +149,19 @@
                                     <children>
                                 <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-cream" HBox.hgrow="ALWAYS">
                                     <children>
-                                       <Label fx:id="tilePrice" styleClass="tile-value" text="E£6,200" />
+                                       <Label fx:id="tilePrice" styleClass="tile-value" text="E£0" />
                                         <Label styleClass="tile-caption" text="Price" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-cream" HBox.hgrow="ALWAYS">
                                     <children>
-                                        <Label fx:id="tileCollected" styleClass="tile-value" text="E£4,100" />
+                                        <Label fx:id="tileCollected" styleClass="tile-value" text="E£0" />
                                         <Label styleClass="tile-caption" text="Collected" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" prefWidth="130.0" spacing="2.0" styleClass="tile-gold" HBox.hgrow="ALWAYS">
                                     <children>
-                                        <Label fx:id="tileRemaining" styleClass="tile-value" text="E£2,100" />
+                                        <Label fx:id="tileRemaining" styleClass="tile-value" text="E£0" />
                                         <Label styleClass="tile-caption" text="Still needed" />
                                     </children>
                                 </VBox>
@@ -193,7 +193,7 @@
                                 <HBox alignment="TOP_LEFT" spacing="6.0">
                                     <children>
                                         <Label minWidth="-Infinity" styleClass="contribute-note" text="🔒" />
-                                        <Label styleClass="contribute-note" text="Sara cannot see who contributed or the gift chat. After you chip in you join the secret group." wrapText="true" HBox.hgrow="ALWAYS" />
+                                        <Label styleClass="contribute-note" text="The wish list owner cannot see who contributed or the gift chat. After you chip in you join the secret group." wrapText="true" HBox.hgrow="ALWAYS" />
                                     </children>
                                 </HBox>
                             </children>

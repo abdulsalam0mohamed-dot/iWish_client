@@ -1,12 +1,17 @@
 package com.mycompany.iwish_client;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.effect.BoxBlur;
@@ -36,13 +41,13 @@ public class FriendWishlistController {
 
     @FXML
     private Button chip100;
-    
+
     @FXML
     private Button chip250;
-    
+
     @FXML
     private Button chip500;
-   
+
     @FXML
     private Button chip1000;
 
@@ -60,18 +65,23 @@ public class FriendWishlistController {
 
     @FXML
     private StackPane successOverlay;
-    
-    
-    @FXML 
+
+    @FXML
     private Label headerName, headerSub, avatarText, receiptTitle;
-    
+
+    // header labels used by Retage's version of the screen
+    @FXML private Label friendAvatarText;
+    @FXML private Label headerTitle;
+    @FXML private Label subtitleLabel;
+    @FXML private Label captionLabel;
+    @FXML private MenuItem removeFriendItem;
+
     @FXML
     private Label selName, selSub, tilePrice, tileCollected, tileRemaining;
-    
+
     @FXML
     private VBox itemsBox;
 
-    
     private List<Button> chips;
     private Label confirmItem;
     private Label confirmFor;
@@ -84,6 +94,9 @@ public class FriendWishlistController {
 
     @FXML
     public void initialize() {
+        initFriendHeader();
+        initRemoveFriend();
+
         chips = List.of(chip100, chip250, chip500, chip1000);
 
         amountField.setTextFormatter(new TextFormatter<String>(change
@@ -110,7 +123,7 @@ public class FriendWishlistController {
         backButton.setOnAction(e -> closeConfirm());
         confirmYesButton.setOnAction(e -> confirmContribution());
 
-        successOverlay.setVisible(false);
+        successOverlay.setVisible(false);   // hidden until the contribution is confirmed
 
         successMessage = (Label) successOverlay.lookup("#successMessage");
         Button openChatButton = (Button) successOverlay.lookup("#openChatButton");
@@ -129,8 +142,19 @@ public class FriendWishlistController {
         loadFriendItem();
     }
 
+    // the logged-in user: App.currentUserId (set at login), or UserSession as a fallback
+    private int myId() {
+        return App.currentUserId > 0 ? App.currentUserId : UserSession.getUserId();
+    }
+
+    private void setLabel(Label label, String text) {
+        if (label != null) {
+            label.setText(text);
+        }
+    }
+
     private void loadFriendItem() {
-        final int friendId = App.viewedFriendId;
+        final int friendId = SelectedFriend.getId();
         new Thread(() -> {
             String userReply = ClientConnection.getUserData(friendId);
             String listReply = ClientConnection.getUserWishlist(friendId);
@@ -138,7 +162,7 @@ public class FriendWishlistController {
         }).start();
     }
 
-        private void applyFriendData(String userReply, String listReply) {
+    private void applyFriendData(String userReply, String listReply) {
         System.out.println("User data: " + userReply);
         System.out.println("Friend wishlist: " + listReply);
 
@@ -147,10 +171,11 @@ public class FriendWishlistController {
             friendName = u[4];
             friendFirstName = friendName.split(" ")[0];
         }
-        headerName.setText(friendFirstName + "'s Wish List");
-        receiptTitle.setText(friendFirstName + "'s Wish List");
-        avatarText.setText(friendName.length() >= 2
-                ? friendName.substring(0, 2).toUpperCase() : "?");
+        setLabel(headerName, friendFirstName + "'s Wish List");
+        setLabel(headerTitle, friendFirstName + "'s Wish List");
+        setLabel(receiptTitle, friendFirstName + "'s Wish List");
+        setLabel(avatarText, getInitials(friendName));
+        setLabel(friendAvatarText, getInitials(friendName));
 
         itemsBox.getChildren().clear();
         rowBoxes.clear();
@@ -161,13 +186,13 @@ public class FriendWishlistController {
         }
         String data = listReply.substring("USER_WISHLIST_SUCCESS|".length());
         if (data.isEmpty()) {
-            headerSub.setText("0 items");
+            setLabel(headerSub, "0 items");
             showNoItem(friendFirstName + " has no items yet.");
             return;
         }
 
         String[] rows = data.split(";");
-        headerSub.setText(rows.length + " items");
+        setLabel(headerSub, rows.length + " items");
         wishItemId = -1;
 
         for (String row : rows) {
@@ -215,13 +240,12 @@ public class FriendWishlistController {
                 break;
             }
         }
-        
+
         if (firstOpen == -1) {
             showNoItem("All of " + friendFirstName + "'s items are fully funded.");
         } else {
-            selectItem(firstOpen);   
+            selectItem(firstOpen);
         }
-        refresh(amountField.getText());
         refresh(amountField.getText());
     }
 
@@ -246,7 +270,7 @@ public class FriendWishlistController {
             contributeButton.setText("Contribute");
         }
 
-         contributeButton.setDisable(amount < MIN_AMOUNT || wishItemId == -1);
+        contributeButton.setDisable(amount < MIN_AMOUNT || wishItemId == -1);
 
         for (Button chip : chips) {
             boolean selected = chip.getText().replace(",", "").equals(text);
@@ -280,7 +304,7 @@ public class FriendWishlistController {
         }
         int amount = Integer.parseInt(amountField.getText());
 
-        String reply = ClientConnection.contribute(wishItemId, App.currentUserId, amount);
+        String reply = ClientConnection.contribute(wishItemId, myId(), amount);
         System.out.println("Server reply: " + reply);
 
         if (!reply.startsWith("CONTRIBUTE_SUCCESS")) {
@@ -306,10 +330,10 @@ public class FriendWishlistController {
         successMessage.setText(money(amount) + " added. You joined the secret chat for "
                 + friendFirstName + "'s " + itemShortName + ".");
         itemCollected += amount;
-         tileCollected.setText(money(itemCollected));
+        tileCollected.setText(money(itemCollected));
         tileRemaining.setText(money(Math.max(0, itemTarget - itemCollected)));
         successOverlay.setVisible(true);
-                loadFriendItem();
+        loadFriendItem();
     }
 
     private void closeSuccess() {
@@ -325,11 +349,11 @@ public class FriendWishlistController {
     private void goTochat() throws IOException {
         App.setRoot("chats");
     }
-    
-        private void selectItem(int index) {
+
+    private void selectItem(int index) {
         String[] f = rowData.get(index);
         if (f[6].equals("true")) {
-            return;  
+            return;
         }
         wishItemId = Integer.parseInt(f[0]);
         itemName = f[2];
@@ -351,6 +375,100 @@ public class FriendWishlistController {
         refresh(amountField.getText());
     }
 
-    
-    
+    private void initFriendHeader() {
+        friendName = SelectedFriend.getName();
+        if (friendName == null || friendName.isBlank()) {
+            friendName = "Friend";
+        }
+        friendFirstName = friendName.trim().split("\\s+")[0];
+
+        String birthdayText = "";
+        String captionText = "HAPPY BIRTHDAY " + friendFirstName.toUpperCase();
+        try {
+            String b = SelectedFriend.getBirthday().trim();
+            LocalDate birth = LocalDate.parse(b.substring(0, 10));
+            LocalDate today = LocalDate.now();
+            LocalDate next = birth.withYear(today.getYear());
+            if (next.isBefore(today)) {
+                next = next.plusYears(1);
+            }
+            long days = ChronoUnit.DAYS.between(today, next);
+            if (days == 0) {
+                birthdayText = "birthday today";
+            } else if (days == 1) {
+                birthdayText = "birthday tomorrow";
+            } else {
+                birthdayText = "birthday in " + days + " days";
+            }
+            captionText += " - " + next.format(
+                    DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)).toUpperCase();
+        } catch (Exception e) {
+        }
+
+        setLabel(friendAvatarText, getInitials(friendName));
+        setLabel(avatarText, getInitials(friendName));
+        setLabel(headerTitle, friendFirstName + "'s Wish List");
+        setLabel(headerName, friendFirstName + "'s Wish List");
+        setLabel(receiptTitle, friendFirstName + "'s Wish List");
+        setLabel(captionLabel, captionText);
+        setLabel(subtitleLabel, birthdayText);
+    }
+
+    private void initRemoveFriend() {
+        if (removeFriendItem != null) {
+            removeFriendItem.setOnAction(e -> handleRemoveFriend());
+        }
+    }
+
+    private void handleRemoveFriend() {
+        int myId = myId();
+        int friendId = SelectedFriend.getId();
+        if (friendId <= 0) {
+            return;
+        }
+
+        boolean yes = RemoveFriendDialogController.confirm(
+                content.getScene().getWindow(), friendName);
+        if (!yes) {
+            return;
+        }
+
+        Thread t = new Thread(() -> {
+            String res = ClientConnection.removeFriend(myId, friendId);
+            boolean ok = res != null && res.startsWith("REMOVE_FRIEND_SUCCESS");
+            Platform.runLater(() -> {
+                if (ok) {
+                    try {
+                        App.setRoot("friends");
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+                } else {
+                    Alert err = new Alert(Alert.AlertType.ERROR);
+                    err.setTitle("Remove friend");
+                    err.setHeaderText(null);
+                    err.setContentText("Could not remove friend. Try again.");
+                    err.getDialogPane().getStylesheets().add(
+                            getClass().getResource("friends.css").toExternalForm());
+                    err.showAndWait();
+                }
+            });
+        });
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private String getInitials(String name) {
+        if (name == null || name.isBlank()) {
+            return "?";
+        }
+        String[] parts = name.trim().split("\\s+");
+        String s = parts[0].substring(0, 1);
+        if (parts.length > 1) {
+            s += parts[1].substring(0, 1);
+        } else if (parts[0].length() > 1) {
+            s += parts[0].substring(1, 2);
+        }
+        return s.toUpperCase();
+    }
 }
