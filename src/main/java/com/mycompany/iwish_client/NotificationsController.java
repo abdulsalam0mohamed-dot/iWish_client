@@ -99,6 +99,10 @@ public class NotificationsController {
                 openVideo(Inbox.notices().get(0));   // my wish was just bought: show the video now
             }
         });
+        if (Inbox.giftToShow != null) {
+            openVideo(Inbox.giftToShow);   // came here because a wish was just bought
+            Inbox.giftToShow = null;
+        }
     }
 
     // ---------------- the list ----------------
@@ -257,6 +261,7 @@ public class NotificationsController {
                 part(n.data, 5));
         n.unread = false;
         showNotices();
+        SidebarController.refreshCounts();
     }
 
     /** Sample video of the design preview. */

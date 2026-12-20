@@ -1,6 +1,7 @@
 package com.mycompany.iwish_client;
 
 import java.net.URL;
+import javafx.animation.PauseTransition;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,7 +19,7 @@ import javafx.util.Duration;
  */
 public class GiftVideoPopup {
 
-    // Put a sample video here to test: src/main/resources/com/mycompany/iwish_client/videos/gift.mp4
+    // the video played when one of my wishes reaches 100% (src/main/resources/com/mycompany/iwish_client/videos/gift.mp4)
     private static final String SAMPLE_VIDEO = "videos/gift.mp4";
 
     private final StackPane overlay;   // the dark layer + card (from giftBought.fxml)
@@ -89,6 +90,10 @@ public class GiftVideoPopup {
      * @param videoUrl e.g. "file:/C:/iwish/videos/123.mp4" (from the server), or null for no video
      */
     public void show(String videoUrl) {
+        show(videoUrl, 3);
+    }
+
+    private void show(String videoUrl, int triesLeft) {
         stopVideo();
         videoProgress.setProgress(0);
         videoTimeLabel.setText("0:00");
@@ -104,6 +109,23 @@ public class GiftVideoPopup {
                 p.setOnEndOfMedia(() -> {
                     p.stop();
                     videoPlaceholder.setVisible(true);
+                });
+                // the player sometimes fails to open the file, so wait a bit and try again
+                p.setOnError(() -> {
+                    System.out.println("Could not play the gift video: " + p.getError().getMessage());
+                    if (triesLeft > 1 && player == p) {
+                        boolean wasPlaying = !videoPlaceholder.isVisible();
+                        PauseTransition wait = new PauseTransition(Duration.millis(400));
+                        wait.setOnFinished(e -> {
+                            if (player != p || !overlay.isVisible()) return;   // closed meanwhile
+                            show(videoUrl, triesLeft - 1);
+                            if (wasPlaying && player != null) {
+                                player.play();
+                                videoPlaceholder.setVisible(false);
+                            }
+                        });
+                        wait.play();
+                    }
                 });
             } catch (Exception ex) {
                 // bad file / unsupported format: keep the placeholder

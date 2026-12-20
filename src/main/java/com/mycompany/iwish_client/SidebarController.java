@@ -21,6 +21,12 @@ public class SidebarController {
     private Label requestsBadge;
 
     @FXML
+    private Label chatsBadge;
+
+    @FXML
+    private Label notificationsBadge;
+
+    @FXML
     private HBox friendsItem;
 
     @FXML
@@ -85,6 +91,28 @@ public class SidebarController {
 
         current = this;
         loadRequestsBadge();
+        if (Inbox.isLoggedIn()) {
+            Inbox.loadNotifications();
+        }
+        showCounts();
+    }
+
+    // Called by Inbox when a message or notification arrives, or when one is read
+    public static void refreshCounts() {
+        if (current != null) {
+            current.showCounts();
+        }
+    }
+
+    private void showCounts() {
+        setBadge(chatsBadge, Inbox.unreadMessages());
+        setBadge(notificationsBadge, Inbox.unreadCount());
+    }
+
+    private void setBadge(Label badge, int n) {
+        badge.setText(n > 99 ? "99+" : String.valueOf(n));
+        badge.setVisible(n > 0);
+        badge.setManaged(n > 0);
     }
 
     // Called from other screens (e.g. after Accept / Decline) to update the number

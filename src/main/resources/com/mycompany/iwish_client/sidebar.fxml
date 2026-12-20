@@ -68,7 +68,7 @@
             <children>
                 <Label styleClass="nav-text" text="Chats" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Circle radius="4.0" styleClass="dot-yellow" />
+                <Label fx:id="chatsBadge" styleClass="badge" text="0" managed="false" visible="false" />
             </children>
         </HBox>
 
@@ -77,7 +77,7 @@
             <children>
                 <Label styleClass="nav-text" text="Notifications" />
                 <Region HBox.hgrow="ALWAYS" />
-                <Label styleClass="badge" text="3" />
+                <Label fx:id="notificationsBadge" styleClass="badge" text="0" managed="false" visible="false" />
             </children>
         </HBox>
 

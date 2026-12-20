@@ -88,6 +88,7 @@ public class Inbox {
 
     /** The open screen's "something new arrived" callback (gets the message type). */
     private static Consumer<String> listener;
+    static Notice giftToShow;   // a gift whose video should play when Notifications opens
     private static String listenerPage;
 
     /** Called by a screen when it opens. Only that screen is redrawn, and only while it is open. */
@@ -182,7 +183,16 @@ public class Inbox {
         }
         if (!loadingSaved && listener != null && App.getCurrentPage().equals(listenerPage)) {
             listener.accept(type);
+        } else if (!loadingSaved && type.equals("GIFT_RECEIVED") && notifyWishBought) {
+            // my wish reached 100% while I was on another screen: open Notifications and play the video there
+            giftToShow = notices.get(0);
+            try {
+                App.setRoot("notifications");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
+        SidebarController.refreshCounts();
     }
 
     /** Forget everything (logout). */
@@ -212,10 +222,24 @@ public class Inbox {
 
     public static void markChatSeen(int friendId) {
         seen.put("f" + friendId, chatWith(friendId).size());
+        SidebarController.refreshCounts();
     }
 
     public static void markGroupSeen(Group g) {
         seen.put("g" + g.id, g.messages.size());
+        SidebarController.refreshCounts();
+    }
+
+    /** New messages in all my chats and groups (the number on "Chats" in the sidebar). */
+    public static int unreadMessages() {
+        int n = 0;
+        for (int friendId : chats.keySet()) {
+            n += unreadChat(friendId);
+        }
+        for (Group g : groups.values()) {
+            n += unreadGroup(g);
+        }
+        return n;
     }
 
     // ---------------- chats ----------------
@@ -415,6 +439,7 @@ public class Inbox {
             x.unread = false;
         }
         ClientConnection.markNotificationsRead(me());
+        SidebarController.refreshCounts();
     }
 
     // ---------------- small helpers ----------------
