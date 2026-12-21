@@ -1,5 +1,7 @@
 package com.mycompany.iwish_client;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -17,7 +19,7 @@ import java.util.function.Consumer;
  * and every screen draws itself from this store when it opens.
  * The screen that is open now registers a listener to redraw when something new arrives.
  *
- * Note: the server keeps chats and groups in memory only, so they are gone after a server restart.
+ * Chat messages are also saved on this computer (see ChatHistory). The server doesn't save them.
  */
 public class Inbox {
 
@@ -27,13 +29,20 @@ public class Inbox {
         public final int senderId;
         public final String text;
         public final boolean mine;
-        public final String time;
+        public final LocalDateTime date;
+        public final String time;    // what the screen shows: "3:10 PM", or "Dec 20, 3:10 PM" for older days
 
         ChatMessage(int senderId, String text, boolean mine) {
+            this(senderId, text, mine, LocalDateTime.now());
+        }
+
+        ChatMessage(int senderId, String text, boolean mine, LocalDateTime date) {
             this.senderId = senderId;
             this.text = text;
             this.mine = mine;
-            this.time = now();
+            this.date = date;
+            boolean today = date.toLocalDate().equals(LocalDate.now());
+            this.time = date.format(DateTimeFormatter.ofPattern(today ? "h:mm a" : "MMM d, h:mm a"));
         }
     }
 
@@ -123,7 +132,7 @@ public class Inbox {
             switch (type) {
                 case "NEW_CHAT": {                       // NEW_CHAT|senderId|message
                     int from = Integer.parseInt(p[1]);
-                    chatWith(from).add(new ChatMessage(from, p[2], false));
+                    addMessage("f" + from, chatWith(from), new ChatMessage(from, p[2], false));
                     break;
                 }
                 case "NEW_GROUP_CHAT": {                 // NEW_GROUP_CHAT|groupId|senderId|message
@@ -133,14 +142,14 @@ public class Inbox {
                     }
                     Group g = groups.get(groupId);
                     if (g != null) {
-                        g.messages.add(new ChatMessage(Integer.parseInt(p[2]), p[3], false));
+                        addMessage("g" + groupId, g.messages, new ChatMessage(Integer.parseInt(p[2]), p[3], false));
                     }
                     break;
                 }
                 case "GROUP_INVITE": {                   // GROUP_INVITE|<group>
                     Group g = parseGroup(p[1]);
                     if (g != null) {
-                        groups.putIfAbsent(g.id, g);
+                        addGroup(g);
                         if (notifySecretChats) {
                             String by = g.members.getOrDefault(g.creatorId, "A friend");
                             notices.add(0, new Notice("GROUP_INVITE", "You were added to \"" + g.groupName + "\"",
@@ -245,14 +254,29 @@ public class Inbox {
     // ---------------- chats ----------------
 
     public static List<ChatMessage> chatWith(int friendId) {
-        return chats.computeIfAbsent(friendId, k -> new ArrayList<>());
+        if (!chats.containsKey(friendId)) {
+            chats.put(friendId, loadOld("f" + friendId));
+        }
+        return chats.get(friendId);
+    }
+
+    /** The saved messages of a chat. They were here before, so they don't count as new. */
+    private static List<ChatMessage> loadOld(String chat) {
+        List<ChatMessage> old = ChatHistory.load(chat);
+        seen.put(chat, old.size());
+        return old;
+    }
+
+    private static void addMessage(String chat, List<ChatMessage> messages, ChatMessage m) {
+        messages.add(m);
+        ChatHistory.save(chat, m);
     }
 
     /** Sends a 1-to-1 message and keeps it. Returns false if the server did not take it. */
     public static boolean sendChat(int friendId, String text) {
         String answer = ClientConnection.sendChat(me(), friendId, text);
         if (answer != null && answer.startsWith("CHAT_SENT_SUCCESS")) {
-            chatWith(friendId).add(new ChatMessage(me(), text, true));
+            addMessage("f" + friendId, chatWith(friendId), new ChatMessage(me(), text, true));
             return true;
         }
         return false;
@@ -262,7 +286,7 @@ public class Inbox {
         Group g = groups.get(groupId);
         String answer = ClientConnection.sendGroupChat(me(), groupId, text);
         if (g != null && answer != null && answer.startsWith("GROUP_CHAT_SENT_SUCCESS")) {
-            g.messages.add(new ChatMessage(me(), text, true));
+            addMessage("g" + groupId, g.messages, new ChatMessage(me(), text, true));
             return true;
         }
         return false;
@@ -356,14 +380,20 @@ public class Inbox {
         return groups.get(id);
     }
 
+    private static void addGroup(Group g) {
+        if (groups.containsKey(g.id)) return;
+        g.messages.addAll(loadOld("g" + g.id));
+        groups.put(g.id, g);
+    }
+
     /** Ask the server which secret groups I am in (keeps the messages we already have). */
     public static void loadGroups() {
         String answer = ClientConnection.getMyGroups(me());
         if (answer == null || !answer.startsWith("MY_GROUPS_SUCCESS|")) return;
         for (String row : answer.substring("MY_GROUPS_SUCCESS|".length()).split(";")) {
             Group g = parseGroup(row);
-            if (g != null && !groups.containsKey(g.id)) {
-                groups.put(g.id, g);
+            if (g != null) {
+                addGroup(g);
             }
         }
     }
@@ -389,7 +419,7 @@ public class Inbox {
             for (Friend f : members) {
                 g.members.put(f.id, f.name);
             }
-            groups.put(id, g);
+            addGroup(g);
             return id;
         }
         error[0] = answer != null && answer.contains("|") ? answer.substring(answer.indexOf('|') + 1) : "The server did not answer";

@@ -108,8 +108,10 @@ When the total reaches 100% the item is complete:
 
 **Chats**
 - Chat with any friend. The number next to *Chats* in the sidebar is how many new messages you haven't read.
-- Messages are sent live and are **not saved**: the other person only gets them if they are online,
-  and the chat starts empty when you sign in again.
+- Messages are sent live: the other person only gets them if they are online.
+- The history (friends and secret groups) is saved on your own computer, in the `.iwish` folder inside
+  your user folder. It isn't on the server, so signing in on another computer shows empty chats.
+  Delete the folder to clear the history.
 
 **Secret gift groups**
 In *Chats* press *New gift group*, choose the friend and the wish item, tick the friends to invite,
@@ -139,6 +141,7 @@ iWish_client/src/main/java/com/mycompany/iwish_client/
   App.java                 opens the app and switches screens
   ClientConnection.java    talks to the server (one line per request, parts split by "|")
   Inbox.java               keeps chats, groups and notifications while the app is open
+  ChatHistory.java         saves the chats on this computer (one text file per chat)
   *Controller.java         one controller per screen (.fxml + .css in src/main/resources)
   GiftVideoPopup.java      the video shown when your wish reaches 100%
                            (src/main/resources/com/mycompany/iwish_client/videos/gift.mp4)
