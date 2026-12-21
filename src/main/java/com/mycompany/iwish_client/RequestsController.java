@@ -1,5 +1,8 @@
 package com.mycompany.iwish_client;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -31,12 +34,20 @@ public class RequestsController {
 
     private int pendingCount = 0;
     private int sentPendingCount = 0;
+    private static Timeline refresher;
 
     @FXML
     public void initialize() {
         instance = this;
         updateCounts();
         loadRequests();
+
+        if (refresher != null) {
+            refresher.stop();
+        }
+        refresher = new Timeline(new KeyFrame(Duration.seconds(3), e -> loadRequests()));
+        refresher.setCycleCount(Timeline.INDEFINITE);
+        refresher.play();
     }
 
     public void refresh() {
@@ -226,6 +237,7 @@ public class RequestsController {
                     incomingList.getChildren().remove(item);
                     pendingCount--;
                     updateCounts();
+                    SidebarController.refreshBadge();
                 } else {
                     item.setDisable(false);
                 }

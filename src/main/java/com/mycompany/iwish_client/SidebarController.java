@@ -5,6 +5,9 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 public class SidebarController {
 
@@ -42,6 +45,7 @@ public class SidebarController {
     private HBox notificationsItem;
 
     private static SidebarController current;
+    private static Timeline badgePoller;  
 
     @FXML
     public void initialize() {
@@ -95,6 +99,12 @@ public class SidebarController {
             Inbox.loadNotifications();
         }
         showCounts();
+        if (badgePoller != null) {
+            badgePoller.stop();
+        }
+        badgePoller = new Timeline(new KeyFrame(Duration.seconds(3), e -> loadRequestsBadge()));
+        badgePoller.setCycleCount(Timeline.INDEFINITE);
+        badgePoller.play();
     }
 
     // Called by Inbox when a message or notification arrives, or when one is read
@@ -130,7 +140,9 @@ public class SidebarController {
             String[] top = r == null ? new String[0] : r.split("\\|", 2);
             if (top.length == 2 && top[0].equals("REQUESTS_SUCCESS") && !top[1].isBlank()) {
                 for (String row : top[1].split(";")) {
-                    if (!row.isBlank()) count++;
+                    if (!row.isBlank()) {
+                        count++;
+                    }
                 }
             }
             final int n = count;
