@@ -10,6 +10,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import javafx.application.Platform;
+import javafx.scene.control.Alert;
 
 public class ClientConnection {
     private static final String SERVER_IP = "192.168.1.22";
@@ -19,12 +20,6 @@ public class ClientConnection {
     private static PrintWriter out;
     private static BufferedReader in;
 
-    /*
-     * The server can send us messages at any time (a new chat, a gift notification...),
-     * not only as an answer to our requests. So ONE background thread reads every line:
-     *  - lines that start with a "push" word go to the Inbox (on the JavaFX thread)
-     *  - every other line is the answer to the request we just sent
-     */
     private static final Set<String> PUSH_TYPES = new HashSet<>(Arrays.asList(
             "NEW_CHAT", "NEW_GROUP_CHAT", "GROUP_INVITE",
             "GIFT_RECEIVED", "GIFT_BOUGHT",
@@ -54,6 +49,17 @@ public class ClientConnection {
             try {
                 String line;
                 while ((line = reader.readLine()) != null) {
+                    if (line.startsWith("SERVER_SHUTDOWN|")) {
+                        Platform.runLater(() -> {
+                            Alert alert = new Alert(Alert.AlertType.WARNING);
+                            alert.setTitle("Server Shutdown");
+                            alert.setHeaderText("The server has been stopped");
+                            alert.setContentText("Please restart the server and try again.");
+                            alert.showAndWait();
+                        });
+                        responses.offer("ERROR|Server shutdown");
+                        continue;
+                    }
                     String type = line.split("\\|", 2)[0];
                     if (PUSH_TYPES.contains(type)) {
                         Inbox.waiting.add(line);
@@ -63,9 +69,8 @@ public class ClientConnection {
                     }
                 }
             } catch (IOException e) {
-                // socket closed (logout / server stopped)
             }
-            if (reader == in) {   // not an old connection we already closed
+            if (reader == in) {
                 responses.offer("ERROR|Connection lost");
             }
         }, "server-reader");
@@ -195,13 +200,11 @@ public class ClientConnection {
         return sendRequest("SEND_GROUP_CHAT|" + senderId + "|" + groupId + "|" + clean(message));
     }
 
-    /** Secret gift group: the gift owner is never a member. Answer: GROUP_CREATED|groupId */
     public static String createGiftGroup(int creatorId, int ownerId, String giftName, String groupName, String memberIdsCommaSeparated) {
         return sendRequest("CREATE_GIFT_GROUP|" + creatorId + "|" + ownerId + "|" + cleanName(giftName) + "|"
                 + cleanName(groupName) + "|" + memberIdsCommaSeparated);
     }
 
-    /** My saved notifications, oldest first. Answer: NOTIFICATIONS|time~read~line;... */
     public static String getNotifications(int userId) {
         return sendRequest("GET_NOTIFICATIONS|" + userId);
     }
@@ -210,32 +213,29 @@ public class ClientConnection {
         return sendRequest("MARK_NOTIFICATIONS_READ|" + userId);
     }
 
-    /** The secret gift groups I am in. Answer: MY_GROUPS_SUCCESS|group;group;... */
     public static String getMyGroups(int userId) {
         return sendRequest("GET_MY_GROUPS|" + userId);
     }
 
-    /** "|" separates fields and a new line ends a message, so they can't be inside the text. */
     private static String clean(String text) {
         return text == null ? "" : text.replace('|', '/').replace('\n', ' ').replace('\r', ' ');
     }
 
-    /** Group and gift names also travel inside lists, so these list separators can't be in them either. */
     private static String cleanName(String text) {
         return clean(text).replace(';', ',').replace('~', '-').replace(':', ' ');
     }
 
-   private static String hashPassword(String password) {
-    try {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        byte[] hash = md.digest(password.getBytes("UTF-8"));
-        StringBuilder sb = new StringBuilder();
-        for (byte b : hash) {
-            sb.append(String.format("%02x", b));
+    private static String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(password.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
-        return sb.toString();
-    } catch (Exception e) {
-        throw new RuntimeException(e);
     }
-}
 }
