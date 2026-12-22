@@ -1,0 +1,58 @@
+
+.dialog-pane {
+    -fx-background-color: #FAEFD6;
+    -fx-background-radius: 10;
+    -fx-border-color: #E3D3B1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #F7EAD2;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 12 16 6 16;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: #1B1B1B;
+}
+
+.dialog-pane .content.label {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #3A2A1A;
+    -fx-padding: 8 16 8 16;
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 8 16 12 16;
+}
+
+.dialog-pane .button {
+    -fx-background-color: transparent;
+    -fx-border-color: #8E1513;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-text-fill: #8E1513;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 20 6 20;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: rgba(142, 21, 19, 0.08);
+}
+
+.dialog-pane .button:default {
+    -fx-background-color: #8E1513;
+    -fx-text-fill: #FAEFD6;
+}
+
+.dialog-pane .button:default:hover {
+    -fx-background-color: #A61B18;
+}

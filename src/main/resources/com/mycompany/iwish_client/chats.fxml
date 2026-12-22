@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<HBox prefHeight="800.0" prefWidth="1280.0" styleClass="root-bg" stylesheets="@chats.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.ChatsController">
+    <children>
+
+        <!-- Shared sidebar (same on every screen) -->
+        <fx:include source="sidebar.fxml" />
+
+        <!-- Main area: chats card, with the "New gift group" pop-up on top -->
+        <StackPane minWidth="0.0" prefWidth="1061.0" HBox.hgrow="ALWAYS">
+            <children>
+
+                <VBox fx:id="content" spacing="14.0">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="20.0" />
+                    </padding>
+                    <children>
+
+                        <!-- Secret gifts hint (gold outlined card) -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="hint-card">
+                            <children>
+                                <Label styleClass="hint-title" text="🔒  Secret gifts" />
+                                <Label styleClass="hint-text" text="Plan a gift in a chat the wish list owner can never see." />
+                            </children>
+                        </HBox>
+
+                        <!-- The big cream card: conversations on the left, thread on the right -->
+                        <HBox styleClass="chat-card" VBox.vgrow="ALWAYS">
+                            <children>
+
+                                <!-- ===== Conversations column ===== -->
+                                <VBox minWidth="290.0" prefWidth="290.0" spacing="12.0" styleClass="conv-column">
+                                    <padding>
+                                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                    </padding>
+                                    <children>
+
+                                        <HBox alignment="CENTER_LEFT" styleClass="conv-header">
+                                            <children>
+                                                <Label styleClass="conv-title" text="Chats" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="newGroupButton" mnemonicParsing="false" onAction="#openNewGiftGroup" styleClass="pill-btn-green" text="+ New gift group" />
+                                            </children>
+                                        </HBox>
+
+                                        <StackPane alignment="CENTER_LEFT">
+                                            <children>
+                                                <TextField fx:id="searchField" promptText="Search chats" styleClass="search-field" />
+                                                <Label mouseTransparent="true" styleClass="search-icon" text="🔍">
+                                                    <StackPane.margin>
+                                                        <Insets left="11.0" />
+                                                    </StackPane.margin>
+                                                </Label>
+                                            </children>
+                                        </StackPane>
+
+                                        <VBox fx:id="conversationList" spacing="4.0">
+                                            <children>
+
+                                                <!-- Secret gift chat: Kindle -->
+                                                <HBox alignment="CENTER_LEFT" onMouseClicked="#openSecretChat" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-gold">
+                                                            <children>
+                                                                <Label styleClass="lock-icon" text="🔒" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="conv-name" text="Secret gift - Kindle" />
+                                                                <Label styleClass="conv-preview" text="Youssef: I will order it Friday" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Secret gift chat: Air fryer -->
+                                                <HBox alignment="CENTER_LEFT" onMouseClicked="#openSecretChat" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-gold">
+                                                            <children>
+                                                                <Label styleClass="lock-icon" text="🔒" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="conv-name" text="Secret gift - Air fryer" />
+                                                                <Label styleClass="conv-preview" text="Nour: Should we wrap it?" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Sara Adel (selected) -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row, conv-row-selected">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-green">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-light" text="SA" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Sara Adel" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="conv-time" text="10:42 AM" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="You are the best. Coffee on me..." />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Mariam Hassan -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-beige">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-dark" text="MH" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Mariam Hassan" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="unread-badge" text="2" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="Did you see the espresso maker?" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Youssef Tarek -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-beige">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-dark" text="YT" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Youssef Tarek" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="conv-time" text="Yesterday" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="Checking the 50mm lens price" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Nour El-Sayed -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-beige">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-dark" text="NE" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Nour El-Sayed" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="unread-badge" text="1" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="Thanks for chipping in!" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Omar Khaled -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-beige">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-dark" text="OK" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Omar Khaled" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="conv-time" text="Mon" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="Happy birthday in advance!" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Hana Mostafa -->
+                                                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="conv-row">
+                                                    <children>
+                                                        <StackPane styleClass="avatar, avatar-beige">
+                                                            <children>
+                                                                <Label styleClass="avatar-text-dark" text="HM" />
+                                                            </children>
+                                                        </StackPane>
+                                                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT">
+                                                                    <children>
+                                                                        <Label styleClass="conv-name" text="Hana Mostafa" />
+                                                                        <Region HBox.hgrow="ALWAYS" />
+                                                                        <Label styleClass="conv-time" text="Sun" />
+                                                                    </children>
+                                                                </HBox>
+                                                                <Label styleClass="conv-preview" text="See you at dinner on Friday" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- ===== Thread column (1-to-1 chat with Sara) ===== -->
+                                <VBox styleClass="thread" HBox.hgrow="ALWAYS">
+                                    <children>
+
+                                        <!-- Thread header -->
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="thread-header">
+                                            <children>
+                                                <StackPane styleClass="avatar, avatar-green">
+                                                    <children>
+                                                        <Label fx:id="threadAvatarText" styleClass="avatar-text-light" text="SA" />
+                                                    </children>
+                                                </StackPane>
+                                                <VBox spacing="2.0">
+                                                    <children>
+                                                        <Label fx:id="threadName" styleClass="thread-name" text="Sara Adel" />
+                                                        <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                            <children>
+                                                                <Circle radius="4.0" styleClass="status-dot" />
+                                                                <Label fx:id="threadSub" styleClass="thread-sub" text="Active now" />
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="viewWishListButton" mnemonicParsing="false" onAction="#openFriendWishList" styleClass="btn-light" text="View wish list" />
+                                                <Button fx:id="moreButton" mnemonicParsing="false" styleClass="btn-round-light" text="⋯" />
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Messages -->
+                                        <ScrollPane fx:id="messagesScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="messages-scroll" VBox.vgrow="ALWAYS">
+                                            <content>
+                                                <VBox fx:id="messagesBox" spacing="14.0">
+                                                    <padding>
+                                                        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+                                                    </padding>
+                                                    <children>
+
+                                                        <!-- TODAY divider -->
+                                                        <HBox alignment="CENTER" spacing="12.0">
+                                                            <children>
+                                                                <Region maxHeight="1.0" minHeight="1.0" styleClass="day-line" HBox.hgrow="ALWAYS" />
+                                                                <Label styleClass="day-chip" text="TODAY" />
+                                                                <Region maxHeight="1.0" minHeight="1.0" styleClass="day-line" HBox.hgrow="ALWAYS" />
+                                                            </children>
+                                                        </HBox>
+
+                                                        <!-- Sara -->
+                                                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                                                            <children>
+                                                                <Label maxWidth="420.0" styleClass="bubble-friend" text="Hey Kenzy! I just updated my birthday wish list for next week so you guys have ideas." wrapText="true" />
+                                                                <Label styleClass="msg-time" text="10:34 AM" />
+                                                            </children>
+                                                        </VBox>
+
+                                                        <!-- Me -->
+                                                        <VBox alignment="CENTER_RIGHT" spacing="4.0">
+                                                            <children>
+                                                                <Label maxWidth="420.0" styleClass="bubble-me" text="Just saw it! Five days to go, we are definitely making this birthday special." wrapText="true" />
+                                                                <Label styleClass="msg-time" text="10:39 AM" />
+                                                            </children>
+                                                        </VBox>
+
+                                                        <!-- Sara + cake sticker -->
+                                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                            <children>
+                                                                <VBox spacing="4.0">
+                                                                    <children>
+                                                                        <Label maxWidth="420.0" styleClass="bubble-friend" text="You are the best. Coffee on me on Friday!" wrapText="true" />
+                                                                        <Label styleClass="msg-time" text="10:42 AM" />
+                                                                    </children>
+                                                                </VBox>
+                                                                <Label styleClass="sticker" text="🎂" />
+                                                            </children>
+                                                        </HBox>
+
+                                                    </children>
+                                                </VBox>
+                                            </content>
+                                        </ScrollPane>
+
+                                        <!-- Composer -->
+                                        <HBox styleClass="composer-bar">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="composer" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Button fx:id="attachButton" mnemonicParsing="false" styleClass="composer-icon" text="📎" />
+                                                        <TextField fx:id="messageField" onAction="#sendMessage" promptText="Write a message..." styleClass="composer-field" HBox.hgrow="ALWAYS" />
+                                                        <Button fx:id="emojiButton" mnemonicParsing="false" styleClass="composer-icon" text="😊" />
+                                                        <Button fx:id="sendButton" mnemonicParsing="false" onAction="#sendMessage" styleClass="send-btn" text="➤" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- "New gift group" pop-up (hidden until "+ New gift group" is clicked) -->
+                <fx:include fx:id="newGiftGroupOverlay" source="newGiftGroup.fxml" />
+
+            </children>
+        </StackPane>
+    </children>
+</HBox>

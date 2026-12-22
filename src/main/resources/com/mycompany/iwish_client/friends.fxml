@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.SVGPath?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" styleClass="friends-root" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.FriendsController">
+    <stylesheets>
+        <URL value="@friends.css" />
+    </stylesheets>
+    <children>
+
+        <fx:include source="sidebar.fxml" />
+
+        <Label layoutX="261.0" layoutY="34.0" styleClass="script-sm" text="your people," />
+        <Label layoutX="259.0" layoutY="54.0" styleClass="page-title" text="Friends" />
+
+        <HBox alignment="CENTER_RIGHT" layoutX="920.0" layoutY="70.0" spacing="10.0">
+            <children>
+                <TextField fx:id="friendsSearch" prefWidth="195.0" promptText="Search friends" styleClass="search-field" />
+                <Button onAction="#openAddFriend" prefHeight="32.0" prefWidth="115.0" styleClass="btn-green" text="+ Add friend" />
+            </children>
+        </HBox>
+        <Button layoutX="1150.0" layoutY="24.0" onAction="#logOut" prefHeight="32.0" prefWidth="90.0" styleClass="btn-cream" text="Log out" />
+
+        <!-- Birthday banner: hidden until it is connected to real wish-list data -->
+            <!-- Birthday banner: nearest friend birthday (filled from the code) -->
+        <HBox fx:id="bannerBox" alignment="CENTER_LEFT" layoutX="259.0" layoutY="150.0" prefHeight="96.0" prefWidth="981.0" spacing="16.0" styleClass="banner" visible="false">
+            <children>
+                <Pane maxHeight="44.0" maxWidth="44.0" minHeight="44.0" minWidth="44.0" prefHeight="44.0" prefWidth="44.0">
+                    <children>
+                        <SVGPath content="M22,6 L38,42 L6,42 Z" styleClass="hat" />
+                        <SVGPath content="M15,24 L29,24 L31,30 L13,30 Z" styleClass="hat-stripe" />
+                        <Circle layoutX="22.0" layoutY="5.0" radius="4.0" styleClass="hat-dot" />
+                    </children>
+                </Pane>
+                <VBox alignment="CENTER_LEFT" spacing="3.0">
+                    <children>
+                        <Label styleClass="banner-label" text="BIRTHDAY COMING UP" />
+                        <Label fx:id="bannerTitle" styleClass="banner-title" text="" />
+                    </children>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="bannerChip" prefHeight="32.0" prefWidth="90.0" styleClass="btn-cream" text="Chip in" />
+            </children>
+        </HBox>
+
+        <FlowPane fx:id="friendsContainer" hgap="24.0" layoutX="259.0" layoutY="150.0" prefWidth="1010.0" prefWrapLength="1010.0" vgap="28.0" />
+
+        <!-- Empty state -->
+        <StackPane fx:id="emptyState" alignment="CENTER" layoutX="259.0" layoutY="180.0" managed="false" pickOnBounds="false" prefHeight="660.0" prefWidth="1021.0" visible="false">
+            <children>
+                <VBox maxWidth="520.0" prefWidth="520.0" styleClass="card-wrap">
+                    <children>
+                        <VBox alignment="CENTER" spacing="8.0" styleClass="empty-card">
+                            <children>
+                                <StackPane maxHeight="68.0" maxWidth="68.0" minHeight="68.0" minWidth="68.0">
+                                    <children>
+                                        <Circle radius="32.0" styleClass="empty-plus-circle" />
+                                        <Label styleClass="empty-plus" text="+" />
+                                    </children>
+                                </StackPane>
+                                <Label styleClass="script-modal" text="nothing here yet," />
+                                <Label fx:id="emptyTitle" styleClass="modal-title" text="No friends yet" />
+                                <Label fx:id="emptySub" maxWidth="360.0" styleClass="empty-sub" text="Press “Add friend” to find people by name or email, then you can see their wish lists and chip in on their gifts." textAlignment="CENTER" wrapText="true" />
+                                <Button fx:id="emptyAddBtn" onAction="#openAddFriend" prefHeight="34.0" prefWidth="140.0" styleClass="btn-green" text="+ Add friend">
+                                    <VBox.margin>
+                                        <Insets top="8.0" />
+                                    </VBox.margin>
+                                </Button>
+                            </children>
+                        </VBox>
+                        <SVGPath content="M0,0 L5,8 L10,0 L15,8 L20,0 L25,8 L30,0 L35,8 L40,0 L45,8 L50,0 L55,8 L60,0 L65,8 L70,0 L75,8 L80,0 L85,8 L90,0 L95,8 L100,0 L105,8 L110,0 L115,8 L120,0 L125,8 L130,0 L135,8 L140,0 L145,8 L150,0 L155,8 L160,0 L165,8 L170,0 L175,8 L180,0 L185,8 L190,0 L195,8 L200,0 L205,8 L210,0 L215,8 L220,0 L225,8 L230,0 L235,8 L240,0 L245,8 L250,0 L255,8 L260,0 L265,8 L270,0 L275,8 L280,0 L285,8 L290,0 L295,8 L300,0 L305,8 L310,0 L315,8 L320,0 L325,8 L330,0 L335,8 L340,0 L345,8 L350,0 L355,8 L360,0 L365,8 L370,0 L375,8 L380,0 L385,8 L390,0 L395,8 L400,0 L405,8 L410,0 L415,8 L420,0 L425,8 L430,0 L435,8 L440,0 L445,8 L450,0 L455,8 L460,0 L465,8 L470,0 L475,8 L480,0 L485,8 L490,0 L495,8 L500,0 L505,8 L510,0 L515,8 L520,0 Z" styleClass="zigzag" />
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+
+        <StackPane fx:id="addOverlay" alignment="TOP_CENTER" layoutX="0.0" layoutY="0.0" onMouseClicked="#closeAddFriend" prefHeight="900.0" prefWidth="1300.0" styleClass="overlay" visible="false">
+            <children>
+                <VBox maxWidth="520.0" onMouseClicked="#consumeClick" prefWidth="520.0" styleClass="card-wrap">
+                    <StackPane.margin>
+                        <Insets left="219.0" top="170.0" />
+                    </StackPane.margin>
+                    <children>
+                        <VBox minHeight="300.0" spacing="16.0" styleClass="modal-card">
+                            <children>
+                                <HBox alignment="TOP_LEFT">
+                                    <children>
+                                        <VBox>
+                                            <children>
+                                                <Label styleClass="script-modal" text="find someone," />
+                                                <Label styleClass="modal-title" text="Add a friend" />
+                                            </children>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button onAction="#closeAddFriend" styleClass="modal-x" text="✕" />
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" minHeight="42.0" spacing="10.0" styleClass="modal-search">
+                                    <children>
+                                        <Pane maxHeight="14.0" maxWidth="14.0" minHeight="14.0" minWidth="14.0" prefHeight="14.0" prefWidth="14.0">
+                                            <children>
+                                                <Circle layoutX="6.0" layoutY="6.0" radius="4.5" styleClass="mag" />
+                                                <Line endX="12.5" endY="12.5" startX="9.3" startY="9.3" styleClass="mag" />
+                                            </children>
+                                        </Pane>
+                                        <TextField fx:id="searchField" promptText="Search by name or email" styleClass="modal-search-field" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+
+                                <VBox fx:id="resultsBox" />
+
+                            </children>
+                        </VBox>
+                        <SVGPath content="M0,0 L5,8 L10,0 L15,8 L20,0 L25,8 L30,0 L35,8 L40,0 L45,8 L50,0 L55,8 L60,0 L65,8 L70,0 L75,8 L80,0 L85,8 L90,0 L95,8 L100,0 L105,8 L110,0 L115,8 L120,0 L125,8 L130,0 L135,8 L140,0 L145,8 L150,0 L155,8 L160,0 L165,8 L170,0 L175,8 L180,0 L185,8 L190,0 L195,8 L200,0 L205,8 L210,0 L215,8 L220,0 L225,8 L230,0 L235,8 L240,0 L245,8 L250,0 L255,8 L260,0 L265,8 L270,0 L275,8 L280,0 L285,8 L290,0 L295,8 L300,0 L305,8 L310,0 L315,8 L320,0 L325,8 L330,0 L335,8 L340,0 L345,8 L350,0 L355,8 L360,0 L365,8 L370,0 L375,8 L380,0 L385,8 L390,0 L395,8 L400,0 L405,8 L410,0 L415,8 L420,0 L425,8 L430,0 L435,8 L440,0 L445,8 L450,0 L455,8 L460,0 L465,8 L470,0 L475,8 L480,0 L485,8 L490,0 L495,8 L500,0 L505,8 L510,0 L515,8 L520,0 Z" styleClass="zigzag" />
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+
+    </children>
+</AnchorPane>

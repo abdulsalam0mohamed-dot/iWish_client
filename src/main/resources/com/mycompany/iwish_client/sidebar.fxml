@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox layoutX="0.0" layoutY="0.0"  spacing="4.0" styleClass="sidebar" stylesheets="@sidebar.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.SidebarController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="5.0" top="25.0" />
+    </padding>
+    <children>
+
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <children>
+                <Pane maxHeight="30.0" maxWidth="30.0" minHeight="30.0" minWidth="30.0" prefHeight="30.0" prefWidth="30.0">
+                    <children>
+                        <Rectangle height="15.0" layoutX="3.0" layoutY="13.0" styleClass="ig-box" width="24.0" />
+                        <Rectangle height="6.0" layoutX="1.0" layoutY="8.0" styleClass="ig-lid" width="28.0" />
+                        <Rectangle height="19.0" layoutX="13.0" layoutY="8.0" styleClass="ig-ribbon" width="4.0" />
+                        <Circle layoutX="10.5" layoutY="5.0" radius="3.5" styleClass="ig-bow" />
+                        <Circle layoutX="19.5" layoutY="5.0" radius="3.5" styleClass="ig-bow" />
+                    </children>
+                </Pane>
+                <Label styleClass="logo-text" text="I-Wish" />
+            </children>
+            <VBox.margin>
+                <Insets bottom="14.0" />
+            </VBox.margin>
+        </HBox>
+
+        <Label styleClass="side-section" text="MAIN">
+            <VBox.margin>
+                <Insets bottom="4.0" left="6.0" />
+            </VBox.margin>
+        </Label>
+
+        <HBox fx:id="friendsItem" alignment="CENTER_LEFT" maxWidth="Infinity" onMouseClicked="#openFriends" prefHeight="34.0" styleClass="nav-item">
+            <children>
+                <Label styleClass="nav-text" text="Friends" />
+            </children>
+        </HBox>
+
+     
+        <HBox fx:id="requestsItem" alignment="CENTER_LEFT" maxWidth="Infinity" onMouseClicked="#openRequests" prefHeight="34.0" styleClass="nav-item">
+            <children>
+                <Label styleClass="nav-text" text="Requests" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="requestsBadge" styleClass="badge" text="0" managed="false" visible="false" />
+            </children>
+        </HBox>
+
+           
+        <HBox fx:id="wishlistItem" alignment="CENTER_LEFT" maxWidth="Infinity" onMouseClicked="#openWishlist" prefHeight="34.0" styleClass="nav-item">
+            <children>
+                <Label styleClass="nav-text" text="My Wish List" />
+            </children>
+        </HBox>
+
+ 
+        <HBox fx:id="chatsItem" alignment="CENTER_LEFT" maxWidth="Infinity" onMouseClicked="#openChats" prefHeight="34.0" styleClass="nav-item">
+            <children>
+                <Label styleClass="nav-text" text="Chats" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="chatsBadge" styleClass="badge" text="0" managed="false" visible="false" />
+            </children>
+        </HBox>
+
+           
+        <HBox fx:id="notificationsItem" alignment="CENTER_LEFT" maxWidth="Infinity" onMouseClicked="#openNotifications" prefHeight="34.0" styleClass="nav-item">
+            <children>
+                <Label styleClass="nav-text" text="Notifications" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="notificationsBadge" styleClass="badge" text="0" managed="false" visible="false" />
+            </children>
+        </HBox>
+
+    
+        <Region prefHeight="354.0" prefWidth="203.0" VBox.vgrow="ALWAYS" />
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="user-card">
+            <children>
+                <StackPane maxHeight="30.0" maxWidth="30.0" minHeight="30.0" minWidth="30.0" prefHeight="30.0" prefWidth="30.0">
+                    <children>
+                        <Circle radius="15.0" styleClass="avatar-circle" />
+                       <Label fx:id="avatarText" styleClass="avatar-text" text="" />
+                    </children>
+                </StackPane>
+                <VBox spacing="1.0">
+                    <children>
+                        <Label fx:id="userName" styleClass="user-name" text="" />
+<Label fx:id="userMail" styleClass="user-mail" text="" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

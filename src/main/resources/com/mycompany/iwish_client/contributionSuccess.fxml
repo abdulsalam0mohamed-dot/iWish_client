@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Polygon?>
+
+<StackPane prefHeight="800.0" prefWidth="1061.0" styleClass="cs-scrim" stylesheets="@contributionSuccess.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.iwish_client.ContributionSuccessController">
+    <children>
+        <VBox maxHeight="-Infinity" maxWidth="384.0" prefWidth="384.0" spacing="0.0" styleClass="cs-wrap" StackPane.alignment="CENTER">
+            <children>
+
+                <VBox alignment="CENTER" spacing="10.0" styleClass="cs-card">
+                    <children>
+
+                        <StackPane maxHeight="64.0" minHeight="64.0" prefHeight="64.0">
+                            <children>
+                                <StackPane maxHeight="56.0" maxWidth="56.0" minHeight="56.0" minWidth="56.0" prefHeight="56.0" prefWidth="56.0" styleClass="cs-check" translateX="-8.0">
+                                    <children>
+                                        <Label styleClass="cs-check-mark" text="✓" />
+                                    </children>
+                                </StackPane>
+                                <StackPane maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" prefHeight="32.0" prefWidth="32.0" styleClass="cs-badge" translateX="30.0" translateY="6.0">
+                                    <children>
+                                        <Label styleClass="cs-badge-icon" text="🎉" />
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </StackPane>
+
+                        <Label styleClass="cs-title" text="You are in!" />
+                        <Label id="successMessage" fx:id="successMessage" alignment="CENTER" maxWidth="Infinity" styleClass="cs-message" text="E£500 added. You joined the secret chat for Sara's Kindle." textAlignment="CENTER" wrapText="true" />
+
+                        <!-- Buttons -->
+                        <VBox spacing="8.0">
+                            <padding>
+                                <Insets top="8.0" />
+                            </padding>
+                            <children>
+                                <Button id="openChatButton" fx:id="openChatButton" maxWidth="Infinity" styleClass="cs-btn-primary" text="Open secret chat" />
+                                <Button id="backToListButton" fx:id="backToListButton" maxWidth="Infinity" styleClass="cs-btn-secondary" text="Back to list" />
+                            </children>
+                        </VBox>
+
+                    </children>
+                </VBox>
+
+                <Polygon points="0,0,6,10,12,0,18,10,24,0,30,10,36,0,42,10,48,0,54,10,60,0,66,10,72,0,78,10,84,0,90,10,96,0,102,10,108,0,114,10,120,0,126,10,132,0,138,10,144,0,150,10,156,0,162,10,168,0,174,10,180,0,186,10,192,0,198,10,204,0,210,10,216,0,222,10,228,0,234,10,240,0,246,10,252,0,258,10,264,0,270,10,276,0,282,10,288,0,294,10,300,0,306,10,312,0,318,10,324,0,330,10,336,0,342,10,348,0,354,10,360,0,366,10,372,0,378,10,384,0" styleClass="cs-zigzag" />
+
+            </children>
+        </VBox>
+    </children>
+</StackPane>
